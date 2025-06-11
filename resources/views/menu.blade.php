@@ -10,10 +10,10 @@
             @forelse($categories as $category)
                 <div class="mb-16">
                     <h2 class="pb-2 mb-8 text-2xl font-bold text-gray-900 border-b-2 border-indigo-500">{{ $category->name }}</h2>
-                    <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
+                    <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
                         @forelse($category->items as $item)
                             <div class="group">
-                                <div class="w-full overflow-hidden bg-gray-200 rounded-lg aspect-h-1 aspect-w-1 xl:aspect-h-8 xl:aspect-w-7">
+                                <div class="w-full overflow-hidden bg-gray-200 rounded-lg aspect-square">
                                     @if($item->image_path)
                                         <img src="{{ Storage::url($item->image_path) }}" alt="{{ $item->name }}" class="object-cover object-center w-full h-full group-hover:opacity-75">
                                     @else
@@ -28,9 +28,9 @@
                                 <div class="flex items-start justify-between mt-4">
                                     <div>
                                         <h3 class="font-medium text-gray-700 text-md">{{ $item->name }}</h3>
-                                        <p class="mt-1 text-sm text-gray-500">{{ $item->description }}</p>
+                                        <p class="mt-1 text-sm text-justify text-gray-500">{{ $item->description }}</p>
                                     </div>
-                                    <p class="ml-4 font-medium text-gray-900 text-md">{{ number_format($item->price, 2, ',', ' ') }} ₽</p>
+                                    <p class="ml-4 font-medium text-gray-900 text-md whitespace-nowrap">{{ number_format($item->price, 2, ',', ' ') }} ₽</p>
                                 </div>
                                 @if($item->is_vegetarian)
                                     <span class="inline-flex items-center px-2 py-1 mt-2 text-xs font-medium text-green-700 rounded-md bg-green-50 ring-1 ring-inset ring-green-600/20">
