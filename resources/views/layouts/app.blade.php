@@ -8,12 +8,11 @@
 
     <title>@yield('title', 'Наше кафе')</title>
 
-    {{-- Подключение стилей и скриптов через Vite --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex flex-col h-full">
 
-{{-- Хедер (адаптированный) --}}
+{{-- Хедер --}}
 <header class="bg-white shadow-sm">
     <nav class="flex items-center justify-between p-6 mx-auto max-w-7xl lg:px-8" aria-label="Global">
         <div class="flex lg:flex-1">
@@ -46,7 +45,7 @@
             @endauth
         </div>
     </nav>
-    {{-- Мобильное меню (будет показано через JS) --}}
+    {{-- Мобильное меню --}}
     <div class="hidden lg:hidden" id="mobile-menu" role="dialog" aria-modal="true">
         <div class="fixed inset-0 z-50"></div>
         <div class="fixed inset-y-0 right-0 z-50 w-full px-6 py-6 overflow-y-auto bg-white sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
@@ -101,7 +100,7 @@
     </div>
 </footer>
 
-{{-- Простой JS для мобильного меню. В реальном проекте лучше использовать app.js --}}
+{{-- Простой JS для мобильного меню --}}
 <script>
     document.getElementById('mobile-menu-button').addEventListener('click', function() {
         document.getElementById('mobile-menu').classList.remove('hidden');

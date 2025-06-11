@@ -65,14 +65,6 @@ class MenuItemController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    // public function show(string $id)
-    // {
-    //     //
-    // }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(MenuItem $menuItem): View
@@ -106,7 +98,7 @@ class MenuItemController extends Controller
         unset($validated['menu_category_id']);
 
         if (!isset($validatedData['is_published'])) {
-        $validatedData['is_published'] = false; // Или true, в зависимости от логики: если чекбокс не отмечен, то false
+        $validatedData['is_published'] = false; 
         }
 
         if ($request->hasFile('image')) {
