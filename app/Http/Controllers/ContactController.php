@@ -20,9 +20,9 @@ class ContactController extends Controller
     public function submitForm(Request $request): RedirectResponse
     {
         $validatedData = $request->validate([
-            'name' => 'requared|string|max:255',
-            'contact_info' => 'requared|string|max:255',
-            'message' => 'requared|string|max:5000',                
+            'name' => 'required|string|max:255',
+            'contact_info' => 'required|string|max:255',
+            'message' => 'required|string|max:5000',                
         ]);
 
         $message = ContactMessage::create($validatedData);

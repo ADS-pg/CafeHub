@@ -6,6 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>Админ-панель - @yield('title', 'Dashboard')</title>
+    
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/trix@2.0.8/dist/trix.css">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -106,5 +108,8 @@
         </main>
     </div>
 </div>
+<script type="text/javascript" src="https://unpkg.com/trix@2.0.8/dist/trix.umd.min.js"></script>
+@stack('styles')
+@stack('scripts')
 </body>
 </html>

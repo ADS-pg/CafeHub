@@ -29,16 +29,23 @@
     <div>
         <label for="content" class="block text-sm font-medium leading-6 text-gray-900">Содержимое</label>
         <div class="mt-2">
-            <textarea id="content" name="content" rows="10"
-                             @class([
-                                    'block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6',
-                                    'ring-gray-300' => !$errors->has('name'),
-                                    'ring-red-500' => $errors->has('name'),
-                                ])>
-       {{ old('content', $page->content ?? '') }}</textarea>
+            {{-- Trix работает со скрытым полем input. Он сам будет помещать в него отформатированный HTML --}}
+            <input id="content" type="hidden" name="content" value="{{ old('content', $page->content ?? '') }}">
+            
+            {{-- Это сам визуальный редактор. Он связан с полем input выше через атрибут 'input="content"' --}}
+            <trix-editor input="content" class="trix-content block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600"></trix-editor>
         </div>
-         @error('content')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
+        @error('content')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
     </div>
+
+    @push('styles')
+    <style>
+        .trix-content {
+            min-height: 15rem; /* Задаем минимальную высоту редактора */
+            background-color: white;
+        }
+    </style>
+    @endpush
 </div>
 
 <div class="flex items-center justify-end mt-6 gap-x-6">

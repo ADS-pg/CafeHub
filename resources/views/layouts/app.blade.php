@@ -18,7 +18,8 @@
         <div class="flex lg:flex-1">
             <a href="{{ route('home') }}" class="-m-1.5 p-1.5">
                 <span class="sr-only">Наше кафе</span>
-                <img class="w-auto h-8" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600" alt="Логотип">
+                <img class="w-auto h-8" src="https://www.svgrepo.com/show/306788/cafe.svg" alt="Логотип">
+                {{-- <img class="w-auto h-8" src="{{ asset('images/logo.svg') }}" alt="Логотип CafeHub"> --}}
             </a>
         </div>
         {{-- Кнопка мобильного меню --}}
@@ -52,7 +53,8 @@
             <div class="flex items-center justify-between">
                 <a href="{{ route('home') }}" class="-m-1.5 p-1.5">
                     <span class="sr-only">Наше кафе</span>
-                    <img class="w-auto h-8" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600" alt="">
+                    <img class="w-auto h-8" src="https://www.svgrepo.com/show/306788/cafe.svg" alt="">
+                    {{-- <img class="w-auto h-8" src="{{ asset('images/logo.svg') }}" alt="Логотип CafeHub"> --}}
                 </a>
                 <button type="button" id="close-mobile-menu-button" class="-m-2.5 rounded-md p-2.5 text-gray-700">
                     <span class="sr-only">Закрыть меню</span>
@@ -91,7 +93,7 @@
 
 {{-- Футер --}}
 <footer class="bg-white">
-    <div class="px-6 py-12 mx-auto max-w-7xl md:flex md:items-center md:justify-between lg:px-8">
+    <div class="px-6 py-6 mx-auto max-w-7xl md:flex md:items-center md:justify-between lg:px-8">
         <div class="mt-8 md:order-1 md:mt-0">
             <p class="text-xs leading-5 text-center text-gray-500">
                 © {{ date('Y') }} CafeHub. Все права защищены.
