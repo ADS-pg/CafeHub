@@ -3,7 +3,6 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {{-- Мета-тег CSRF --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Наше кафе')</title>
@@ -18,8 +17,7 @@
         <div class="flex lg:flex-1">
             <a href="{{ route('home') }}" class="-m-1.5 p-1.5">
                 <span class="sr-only">Наше кафе</span>
-                <img class="w-auto h-8" src="https://www.svgrepo.com/show/306788/cafe.svg" alt="Логотип">
-                {{-- <img class="w-auto h-8" src="{{ asset('images/logo.svg') }}" alt="Логотип CafeHub"> --}}
+                <img class="w-auto h-10" src="{{ asset('images/logo.png') }}" alt="Логотип CafeHub">
             </a>
         </div>
         {{-- Кнопка мобильного меню --}}
@@ -53,8 +51,7 @@
             <div class="flex items-center justify-between">
                 <a href="{{ route('home') }}" class="-m-1.5 p-1.5">
                     <span class="sr-only">Наше кафе</span>
-                    <img class="w-auto h-8" src="https://www.svgrepo.com/show/306788/cafe.svg" alt="">
-                    {{-- <img class="w-auto h-8" src="{{ asset('images/logo.svg') }}" alt="Логотип CafeHub"> --}}
+                    <img class="w-auto h-10" src="{{ asset('images/logo.png') }}" alt="Логотип CafeHub">
                 </a>
                 <button type="button" id="close-mobile-menu-button" class="-m-2.5 rounded-md p-2.5 text-gray-700">
                     <span class="sr-only">Закрыть меню</span>
@@ -93,7 +90,7 @@
 
 {{-- Футер --}}
 <footer class="bg-white">
-    <div class="px-6 py-6 mx-auto max-w-7xl md:flex md:items-center md:justify-between lg:px-8">
+    <div class="px-6 py-8 mx-auto max-w-7xl md:flex md:items-center md:justify-between lg:px-8">
         <div class="mt-8 md:order-1 md:mt-0">
             <p class="text-xs leading-5 text-center text-gray-500">
                 © {{ date('Y') }} CafeHub. Все права защищены.
@@ -111,6 +108,8 @@
         document.getElementById('mobile-menu').classList.add('hidden');
     });
 </script>
+
+ <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
 </body>
 </html>

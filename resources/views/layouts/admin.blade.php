@@ -42,7 +42,7 @@
                 </div>
 
                 <div class="flex items-center flex-shrink-0 px-4">
-                    <img class="w-auto h-8" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600" alt="Your Company">
+                    <img class="w-auto h-8" src="{{ asset('images/icons.png') }}" alt="Аватар CafeHub">
                 </div>
                 <div class="flex-1 h-0 mt-5 overflow-y-auto">
                     @include('layouts.partials.admin-nav')
@@ -55,7 +55,7 @@
     <div class="hidden md:fixed md:inset-y-0 md:flex md:w-64 md:flex-col">
         <div class="flex flex-col flex-grow pt-5 overflow-y-auto bg-white border-r border-gray-200">
             <div class="flex items-center flex-shrink-0 px-4">
-                <img class="w-auto h-8" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600" alt="Your Company">
+                <img class="w-auto h-8" src="{{ asset('images/icons.png') }}" alt="Аватар CafeHub">
                  <span class="ml-3 font-bold">Админ-панель</span>
             </div>
             <div class="flex flex-col flex-grow mt-5">

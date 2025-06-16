@@ -3,13 +3,13 @@
 @section('title', 'Наше Меню')
 
 @section('content')
-    <div class="bg-white">
+    <div class="bg-white rounded-lg shadow">
         <div class="max-w-2xl px-4 py-16 mx-auto sm:px-6 sm:py-24 lg:max-w-7xl lg:px-8">
-            <h1 class="mb-12 text-3xl font-bold tracking-tight text-gray-900">Меню</h1>
+            <h1 class="mb-12 text-3xl font-bold tracking-tight text-center text-gray-900">Меню</h1>
 
             @forelse($categories as $category)
                 <div class="mb-16">
-                    <h2 class="pb-2 mb-8 text-2xl font-bold text-gray-900 border-b-2 border-indigo-500">{{ $category->name }}</h2>
+                    <h2 class="pb-2 mb-8 text-2xl font-bold text-center text-gray-900 border-b-2 border-indigo-500">{{ $category->name }}</h2>
                     
                     <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
                         @forelse($category->items as $item)
