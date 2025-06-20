@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\ContactFormNotification;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -27,8 +28,8 @@ class ContactController extends Controller
 
         $message = ContactMessage::create($validatedData);
 
-        try{
-            // Mail::to('admin@example.com')->send(new ContactFormNotification($message));
+        try {
+            Mail::to('agafonovvdmitriy@yandex.ru')->send(new ContactFormNotification($message->toArray()));
         } catch (\Exception $e) {
             Log::error('Mail sending failed: ' . $e->getMessage());
         }

@@ -37,19 +37,13 @@ class PageController extends Controller
             'title' => 'required|string|max:255',
             'slug' =>  'required|string|max:255|unique:pages,slug',
             'content' => 'required|string',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180'
         ]);
 
         Page::create($validated);
 
-        return redirect()->route('admin.pages.index')->with('success', 'Страница успешно создана.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
+        return redirect()->route('admin.pages.index')->with('status', 'Страница успешно создана.');
     }
 
     /**
@@ -57,6 +51,13 @@ class PageController extends Controller
      */
     public function edit(Page $page): View
     {
+        // Проверка координат
+        if ($page->latitude && $page->longitude) {
+            logger("Editing page with coordinates: {$page->latitude}, {$page->longitude}");
+        } else {
+            logger("Editing page without coordinates", ['page' => $page->id]);
+        }
+        
         return view('admin.pages.edit', compact('page'));
     }
 
@@ -69,11 +70,13 @@ class PageController extends Controller
             'title' => 'required|string|max:255',
             'slug' => ['required', 'string', 'max:255', Rule::unique('pages')->ignore($page->id)],
             'content' => 'required|string',
+            'latitude' => 'nullable|numeric|between:-90,90', 
+            'longitude' => 'nullable|numeric|between:-180,180',
         ]);
 
         $page->update($validated);
 
-        return redirect()->route('admin.pages.index')->with('success', 'Страница успешно обновлена.');
+        return redirect()->route('admin.pages.index')->with('status', 'Страница успешно обновлена.');
     }
 
     /**
@@ -82,6 +85,6 @@ class PageController extends Controller
     public function destroy(Page $page): RedirectResponse
     {
         $page->delete();
-        return redirect()->route('admin.pages.index')->with('success', 'Страница успешно удалена.');
+        return redirect()->route('admin.pages.index')->with('status', 'Страница успешно удалена.');
     }
 }
