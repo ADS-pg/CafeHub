@@ -3,8 +3,10 @@
 @section('title', $page->title)
 
 @section('content')
-<div class="p-8 bg-white rounded-lg shadow">
 
+<div class="p-8 bg-white rounded-lg shadow sm:p-12">
+
+    {{-- Заголовок и основной текст с фото --}}
     <div class="max-w-3xl mx-auto text-center">
         <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
             {{ $page->title }}
@@ -17,7 +19,6 @@
                  src="{{ asset('images/about-us-photo.jpg') }}"
                  alt="Интерьер кафе CafeHub">
         </div>
-
         <div>
             <div class="prose prose-lg text-gray-600 max-w-none">
                 {!! $page->content !!}
@@ -25,53 +26,34 @@
         </div>
     </div>
 
+    {{--  Карта  --}}
     @if($page->latitude && $page->longitude)
-        <div class="mt-24">
-            <div class="max-w-3xl mx-auto text-center">
-                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Мы на карте</h2>
+
+        <div class="my-12 border-t border-gray-200 sm:my-16">
+            <div class="max-w-3xl mx-auto mt-12 text-center sm:mt-16">
+                <h2 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Мы на карте</h2>
             </div>
-            <div id="map-container" class="relative mt-8 rounded-lg shadow-md" style="width: 100%; height: 450px">
-                <div id="map-loader" class="absolute inset-0 z-10 flex items-center justify-center bg-gray-100 rounded-lg">
-                    <div class="text-center">
-                        <div class="w-12 h-12 mx-auto border-t-2 border-b-2 border-blue-500 rounded-full animate-spin"></div>
-                        <p class="mt-4 text-gray-600">Загрузка карты...</p>
+            
+            <div class="max-w-5xl mx-auto mt-12">
+                <div id="map-container" class="relative rounded-lg shadow-xl ring-1 ring-gray-900/10" style="width: 100%; height: 450px;">
+                    <div id="map-loader" class="absolute inset-0 z-10 flex items-center justify-center bg-white rounded-lg">
+                        <div class="text-center">
+                            <div class="w-12 h-12 mx-auto border-t-2 border-b-2 border-indigo-500 rounded-full animate-spin"></div>
+                            <p class="mt-4 text-gray-600">Загрузка карты...</p>
+                        </div>
                     </div>
+                    <div id="map" class="absolute inset-0 z-0 rounded-lg"></div>
                 </div>
-                <div id="map" class="absolute inset-0 z-20 rounded-lg"></div>
             </div>
         </div>
     @endif
 </div>
 @endsection
 
-@push('styles')
-<style>
-    #map-container {
-        background-color: #f3f4f6;
-    }
-    #map {
-        background-color: transparent;
-    }
-    /* Стилизация лоадера под дизайн страницы */
-    #map-loader {
-        background-color: #f9fafb;
-    }
-    #map-loader .animate-spin {
-        border-color: #6366f1;
-        border-top-color: transparent;
-    }
-    #map-loader p {
-        color: #4b5563;
-        font-size: 1rem;
-        font-weight: 500;
-    }
-</style>
-@endpush
-
 @push('scripts')
     @if($page->latitude && $page->longitude)
+        {{-- Скрипты для карты --}}
         <script>
-            // Глобальная функция инициализации карты
             window.initYandexMap = function() {
                 ymaps.ready(function () {
                     const map = new ymaps.Map('map', {
@@ -84,22 +66,34 @@
                         [{{ (float)$page->latitude }}, {{ (float)$page->longitude }}],
                         {
                             hintContent: 'Наше кафе',
-                            balloonContent: '<div style="padding: 10px;"><strong>CafeHub</strong><br>Наше уютное кафе</div>'
+                            balloonContentHeader: '<strong>CafeHub</strong>',
+                            balloonContentBody: 'Наше уютное кафе ждет вас в гости!',
+                            balloonContentFooter: 'Приходите!'
                         },
                         {
-                            preset: 'islands#blueDotIcon',
-                            iconColor: '#5e60ce'
+                            iconLayout: 'default#image',
+                            iconImageHref: '{{ asset('images/logo.png') }}',
+                            iconImageSize: [50, 50],
+                            iconImageOffset: [-25, -50],
+                            balloonShadow: false,
+                            balloonLayout: "default#imageWithContent",
+                            balloonContentSize: [300, 150],
+                            balloonAutoPan: true,
+                            hideIconOnBalloonOpen: false,
+                            balloonOffset: [0, -60]
                         }
                     );
 
                     map.geoObjects.add(marker);
-
-                    // Скрытие лоадера после загрузки карты
+                    map.controls.remove('geolocationControl');
+                    map.controls.remove('searchControl');
+                    map.controls.remove('trafficControl');
+                    map.controls.remove('typeSelector');
+                    map.controls.remove('rulerControl');
                     document.getElementById('map-loader').style.display = 'none';
                 });
             };
 
-            // Загрузка API Яндекс.Карт
             function loadYandexMapsAPI() {
                 const script = document.createElement('script');
                 script.src = `https://api-maps.yandex.ru/2.1/?apikey={{ env('YANDEX_MAPS_API_KEY') }}&lang=ru_RU&onload=initYandexMap`;
@@ -107,12 +101,7 @@
                 document.head.appendChild(script);
             }
 
-            // Запуск загрузки после готовности DOM
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', loadYandexMapsAPI);
-            } else {
-                loadYandexMapsAPI();
-            }
+            document.addEventListener('DOMContentLoaded', loadYandexMapsAPI);
         </script>
     @endif
 @endpush

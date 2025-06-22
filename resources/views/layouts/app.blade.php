@@ -83,7 +83,7 @@
 
 {{-- Основной контент страницы --}}
 <main class="flex-grow">
-    <div class="py-6 mx-auto max-w-7xl sm:px-6 lg:px-8">
+     <div class="py-12 mx-auto max-w-7xl sm:px-6 lg:px-8 sm:py-16">
         @yield('content')
     </div>
 </main>

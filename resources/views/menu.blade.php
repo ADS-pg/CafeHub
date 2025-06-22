@@ -4,20 +4,21 @@
 
 @section('content')
     <div class="bg-white rounded-lg shadow">
-        <div class="max-w-2xl px-4 py-16 mx-auto sm:px-6 sm:py-24 lg:max-w-7xl lg:px-8">
+        <div class="max-w-2xl px-4 py-12 mx-auto sm:px-6 sm:py-16 lg:max-w-7xl lg:px-8">
             <h1 class="mb-12 text-3xl font-bold tracking-tight text-center text-gray-900">Меню</h1>
 
             @forelse($categories as $category)
                 <div class="mb-16">
-                    <h2 class="pb-2 mb-8 text-2xl font-bold text-center text-gray-900 border-b-2 border-indigo-500">{{ $category->name }}</h2>
+
+                    <h2 class="pb-3 mb-8 text-2xl font-bold text-center text-gray-900 border-b-2 border-gray-200">{{ $category->name }}</h2>
                     
-                    <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+                    <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                         @forelse($category->items as $item)
                             <div class="group">
                                 
                                 <div class="w-full overflow-hidden bg-gray-200 rounded-lg aspect-square">
                                     @if($item->image_path)
-                                        <img src="{{ Storage::url($item->image_path) }}" alt="{{ $item->name }}" class="object-cover object-center w-full h-full group-hover:opacity-75">
+                                        <img src="{{ Storage::url($item->image_path) }}" alt="{{ $item->name }}" class="object-cover object-center w-full h-full transition-opacity duration-300 group-hover:opacity-75">
                                     @else
                                         {{-- Placeholder --}}
                                         <div class="flex items-center justify-center w-full h-full bg-gray-100">
