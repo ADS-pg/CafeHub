@@ -121,7 +121,6 @@
     </div>
 </footer>
 
-
 {{-- Простой JS для мобильного меню --}}
 <script>
     document.getElementById('mobile-menu-button').addEventListener('click', function() {

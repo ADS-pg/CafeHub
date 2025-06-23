@@ -29,7 +29,7 @@ class ContactController extends Controller
         $message = ContactMessage::create($validatedData);
 
         try {
-            Mail::to('agafonovvdmitriy@yandex.ru')->send(new ContactFormNotification($message->toArray()));
+            Mail::to('admin@admin.com')->send(new ContactFormNotification($message->toArray()));
         } catch (\Exception $e) {
             Log::error('Mail sending failed: ' . $e->getMessage());
         }

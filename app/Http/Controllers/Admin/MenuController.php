@@ -33,7 +33,6 @@ class MenuController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        // Log::info('Received data: ' . json_encode($request->all()));
         $validated =$request->validate([
             'name' => 'required|string|max:255',
             'sort_order' => 'nullable|integer'
@@ -42,9 +41,7 @@ class MenuController extends Controller
         if (!isset($validated['sort_order'])) {
             $validated ['sort_order'] = 0;
         }
-        // Log::info('Validation passed: ' . json_encode($validated));
         MenuCategory::create($validated);
-        // Log::info('Category created with ID: ' . $category->id);
         return redirect()->route('admin.menu-categories.index')->with('status', 'Категория успешно создана.');
     }
 
