@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Блюда меню')
+@section('title', 'Блюда в меню')
 
 @section('content')
 <div class="px-4 sm:px-6 lg:px-8">
