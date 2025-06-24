@@ -54,7 +54,7 @@
 
 <div class="grid grid-cols-1 mt-6 gap-x-6 gap-y-8 sm:grid-cols-6">
     <div class="sm:col-span-3">
-        <label for="latitude" class="block text-sm font-medium leading-6 text-gray-900">Широта (Latitude)</label>
+        <label for="latitude" class="block text-sm font-medium leading-6 text-gray-900">Широта</label>
         <div class="mt-2">
 
             <input type="text" name="latitude" id="latitude" value="{{ old('latitude', $page->latitude ?? '') }}"
@@ -64,7 +64,7 @@
     </div>
 
     <div class="sm:col-span-3">
-        <label for="longitude" class="block text-sm font-medium leading-6 text-gray-900">Долгота (Longitude)</label>
+        <label for="longitude" class="block text-sm font-medium leading-6 text-gray-900">Долгота</label>
         <div class="mt-2">
 
             <input type="text" name="longitude" id="longitude" value="{{ old('longitude', $page->longitude ?? '') }}"
