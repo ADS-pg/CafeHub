@@ -15,5 +15,5 @@ class Page extends Model
      * @var array<int, string>
      */
 
-    protected $fillable = ['title', 'slug', 'content', 'latitude', 'longitude'];
+    protected $fillable = ['title', 'slug', 'content', 'latitude', 'longitude', 'image_path'];
 }

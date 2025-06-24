@@ -36,6 +36,22 @@
     </div>
 </div>
 
+<div>
+    <label for="image" class="block text-sm font-medium leading-6 text-gray-900">Изображение страницы (необязательно)</label>
+    <div class="mt-2">
+        <input type="file" name="image" id="image" accept="image/*"
+               class="block w-full text-sm text-gray-900 border  rounded-lg cursor-pointer bg-gray-50 focus:outline-none @error('image') border-red-500 @enderror">
+    </div>
+    @error('image')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
+
+    @if(isset($page) && $page->image_path)
+        <div class="mt-4">
+            <p class="text-sm text-gray-500">Текущее изображение:</p>
+            <img src="{{ Storage::url($page->image_path) }}" alt="{{ $page->title }}" class="object-cover h-32 mt-2 rounded-md">
+        </div>
+    @endif
+</div>
+
 <div class="grid grid-cols-1 mt-6 gap-x-6 gap-y-8 sm:grid-cols-6">
     <div class="sm:col-span-3">
         <label for="latitude" class="block text-sm font-medium leading-6 text-gray-900">Широта (Latitude)</label>

@@ -31,10 +31,18 @@
         </div>
         {{-- Навигация для десктопа --}}
         <div class="hidden lg:flex lg:gap-x-12">
+
             <a href="{{ route('home') }}" class="text-sm font-semibold leading-6 text-gray-900">Главная</a>
             <a href="{{ route('menu') }}" class="text-sm font-semibold leading-6 text-gray-900">Меню</a>
             <a href="{{ route('about') }}" class="text-sm font-semibold leading-6 text-gray-900">О нас</a>
             <a href="{{ route('contact.form') }}" class="text-sm font-semibold leading-6 text-gray-900">Контакты</a>
+
+            @if(isset($navPages) && $navPages->count() > 0)
+                @foreach ($navPages as $page)
+                    <a href="{{ route('page.show', $page->slug) }}" class="text-sm font-semibold leading-6 rext-gray-900">{{ $page->title}}</a>    
+                @endforeach
+            @endif
+
         </div>
         <div class="hidden lg:flex lg:flex-1 lg:justify-end">
              @auth
@@ -63,10 +71,18 @@
             <div class="flow-root mt-6">
                 <div class="-my-6 divide-y divide-gray-500/10">
                     <div class="py-6 space-y-2">
+
                         <a href="{{ route('home') }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">Главная</a>
                         <a href="{{ route('menu') }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">Меню</a>
                         <a href="{{ route('about') }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">О нас</a>
                         <a href="{{ route('contact.form') }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">Контакты</a>
+
+                        @if(isset($navPages) && $navPages->count() > 0)
+                            @foreach ($navPages as $page)
+                                <a href="{{ route('page.show', $page->slug) }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">{{ $page->title}}</a>
+                            @endforeach
+                        @endif
+                        
                     </div>
                     <div class="py-6">
                          @auth

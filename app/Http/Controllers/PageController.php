@@ -6,12 +6,12 @@ use App\Models\Page;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+
 class PageController extends Controller
 {
     public function home(): View
     {
         $page = Page::where('slug', 'home')->firstOrFail();
-
         return view('home', compact('page'));
     }
 
