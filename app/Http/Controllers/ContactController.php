@@ -22,8 +22,17 @@ class ContactController extends Controller
     {
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
-            'contact_info' => 'required|string|max:255',
-            'message' => 'required|string|max:5000',                
+            'contact_info' => [
+                'required',
+                'string',
+                'max:255',
+                function ($attribute, $value, $fail) {
+                    if (!filter_var($value, FILTER_VALIDATE_EMAIL) && !preg_match('/^\+79\d{9}$/', $value)) {
+                        $fail('Поле :attribute должно быть валидным email или номером телефона в формате +79991234567.');
+                    }
+                },
+            ],
+            'message' => 'required|string|max:5000',
         ]);
 
         $message = ContactMessage::create($validatedData);
