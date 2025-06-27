@@ -15,5 +15,20 @@ class Page extends Model
      * @var array<int, string>
      */
 
-    protected $fillable = ['title', 'slug', 'content', 'latitude', 'longitude', 'image_path'];
+    protected $fillable = ['title', 'slug', 'content', 'latitude', 'longitude', 'meta'];
+
+    protected $casts = [
+        'content' => 'array',
+        'meta' => 'array',
+    ];
+
+    public $timestamps = true;
+
+    protected function content(): Attribute
+    {
+        return Attribute::make(
+            set: fn ($value) => is_array($value) ? json_encode($value) : $value,
+            get: fn ($value) => json_decode($value, true)
+        );
+    }
 }

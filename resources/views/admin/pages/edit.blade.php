@@ -4,9 +4,11 @@
 
 @section('content')
 <div class="p-6 bg-white rounded-lg shadow">
-    <form action="{{ route('admin.pages.update', $page) }}" method="POST" enctype="multipart/form-data">
+    <form id="page-form" action="{{ route('admin.pages.update', $page) }}" method="POST" enctype="multipart/form-data">
+        @csrf
         @method('PUT')
         @include('admin.pages._form')
     </form>
 </div>
 @endsection
+

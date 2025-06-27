@@ -8,7 +8,8 @@ class MenuCategory extends Model
 {
     protected $fillable = [
         'name',
-        'sort_order'
+        'sort_order',
+        'description',
     ];
 
     public function items()

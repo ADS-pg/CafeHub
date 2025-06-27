@@ -9,6 +9,7 @@ use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage; 
+use Illuminate\Support\Facades\Validator;
 
 class PageController extends Controller
 {
@@ -30,13 +31,14 @@ class PageController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => ['required', 'string', 'max:255', 'unique:pages,slug', Rule::notIn($this->systemPages)],
-            'content' => 'required|string',
+            'content' => 'required|json', 
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048' 
         ]);
 
-        // ЛОГИКА СОХРАНЕНИЯ ИЗОБРАЖЕНИЯ
+        $validated['content'] = json_decode($validated['content'], true);
+
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('page_images', 'public');
         }
@@ -56,20 +58,21 @@ class PageController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => ['required', 'string', 'max:255', Rule::unique('pages')->ignore($page->id), Rule::notIn($this->systemPages)],
-            'content' => 'required|string',
+            'content' => 'required|json', 
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048' // <-- ВАЛИДАЦИЯ ИЗОБРАЖЕНИЯ
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048' 
         ]);
 
-        // ЛОГИКА ОБНОВЛЕНИЯ ИЗОБРАЖЕНИЯ
+        $validated['content'] = json_decode($validated['content'], true);
+
         if ($request->hasFile('image')) {
-            // Удаляем старое изображение, если оно есть
             if ($page->image_path) {
                 Storage::disk('public')->delete($page->image_path);
             }
-            // Сохраняем новое и записываем путь
             $validated['image_path'] = $request->file('image')->store('page_images', 'public');
+        } elseif (empty($validated['image_path'])) {
+            $validated['image_path'] = $page->image_path;
         }
 
         $page->update($validated);
@@ -79,12 +82,35 @@ class PageController extends Controller
 
     public function destroy(Page $page): RedirectResponse
     {
-        // ЛОГИКА УДАЛЕНИЯ ИЗОБРАЖЕНИЯ ВМЕСТЕ СО СТРАНИЦЕЙ
         if ($page->image_path) {
             Storage::disk('public')->delete($page->image_path);
         }
         
         $page->delete();
         return redirect()->route('admin.pages.index')->with('status', 'Страница успешно удалена.');
+    }
+
+    // Новый метод для загрузки изображений в редактор
+    public function uploadImage(Request $request)
+    {
+        // Валидируем файл
+        $validator = Validator::make($request->all(), [
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['success' => 0, 'error' => $validator->errors()->first('image')]);
+        }
+
+        // Сохраняем файл и получаем путь
+        $path = $request->file('image')->store('editor_images', 'public');
+
+        // Возвращаем ответ в формате, который ожидает Editor.js
+        return response()->json([
+            'success' => 1,
+            'file' => [
+                'url' => Storage::url($path)
+            ]
+        ]);
     }
 }

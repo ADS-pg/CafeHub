@@ -1,6 +1,5 @@
 <?php
 
-
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
@@ -9,7 +8,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\MenuController as AdminMenuController;
 use App\Http\Controllers\Admin\MenuItemController as AdminMenuItemController;
-use Illuminate\Auth\Events\Verified;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 
 // Публичные маршруты
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -24,14 +23,24 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::get('/dashboard', function() {
         return view('admin.dashboard');
     })->name('dashboard');
-
-// CRUD для страниц
+    Route::post('pages/upload-image', [AdminPageController::class, 'uploadImage'])->name('pages.upload-image');
     Route::resource('pages', AdminPageController::class);
 
-// CRUD для категорий меню
+    // Исправленные маршруты для настроек
+    Route::get('settings', [AdminSettingController::class, 'index'])->name('settings.index');
+    Route::put('settings', [AdminSettingController::class, 'update'])->name('settings.update'); // Изменено на PUT
+    
+    // Маршрут для загрузки изображений в редактор
+    Route::post('/pages/upload-image', [AdminPageController::class, 'uploadImage'])
+        ->name('pages.upload-image');
+
+    // CRUD для страниц
+    Route::resource('pages', AdminPageController::class);
+
+    // CRUD для категорий меню
     Route::resource('menu-categories', AdminMenuController::class);        
 
-// CRUD для блюд меню
+    // CRUD для блюд меню
     Route::resource('menu-items', AdminMenuItemController::class);
 });    
 

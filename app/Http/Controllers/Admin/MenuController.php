@@ -35,7 +35,8 @@ class MenuController extends Controller
     {
         $validated =$request->validate([
             'name' => 'required|string|max:255',
-            'sort_order' => 'nullable|integer'
+            'sort_order' => 'nullable|integer',
+            'description' => 'nullable|string|max:1000'
         ]);
 
         if (!isset($validated['sort_order'])) {
@@ -68,7 +69,8 @@ class MenuController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'sort_order' => 'nullable|integer'
+            'sort_order' => 'nullable|integer',
+            'description' => 'nullable|string|max:1000'
         ]);
 
         if (!isset($validated['sort_order'])) {

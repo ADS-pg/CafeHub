@@ -23,6 +23,6 @@ class PageController extends Controller
     public function about()
     {
         $page = Page::where('slug', 'about')->firstOrFail();
-        return view('about', compact('page'));
+        return view('pages.show', compact('page'));
     }
 }

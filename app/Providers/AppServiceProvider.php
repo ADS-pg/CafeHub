@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use App\Models\Page;
+use App\Models\Setting;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,10 +19,11 @@ class AppServiceProvider extends ServiceProvider
         View::composer('*', function ($view) {
 
             $systemSlugs = ['home', 'about'];
-
-            $navPages = Page::whereNotIn('slug', $systemSlugs)->get();
-            
+            $navPages = Page::whereNotIn('slug', $systemSlugs)->get();      
             $view->with('navPages', $navPages);
+
+            $siteSettings = Setting::pluck('value', 'key');
+            $view->with('siteSettings', $siteSettings);
         });
     }
 }

@@ -12,6 +12,10 @@
 
                     <h2 class="pb-3 mb-8 text-2xl font-bold text-center text-gray-900 border-b-2 border-gray-200">{{ $category->name }}</h2>
                     
+                    @if($category->description)
+                        <p class="mx-auto mb-8 text-center text-gray-600 max-w-prose">{{ $category->description }}</p>
+                    @endif
+
                     <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                         @forelse($category->items as $item)
                             <div class="group">

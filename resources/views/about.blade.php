@@ -19,9 +19,20 @@
                  src="{{ asset('images/about-us-photo.jpg') }}"
                  alt="Интерьер кафе CafeHub">
         </div>
+
         <div>
+            {{-- Вместо прямого вывода используется рендерер блоков.
+                Он будет перебирать JSON-контент и подключать нужные шаблоны.--}}
             <div class="prose prose-lg text-gray-600 max-w-none">
-                {!! $page->content !!}
+                @if(isset($page->content['blocks']) && is_array($page->content['blocks']))
+                    @foreach($page->content['blocks'] as $block)
+                        @if(isset($block['type']) && view()->exists('blocks.' . $block['type']))
+                            @include('blocks.' . $block['type'], ['data' => (object)$block['data']])
+                        @endif
+                    @endforeach
+                @else
+                    <p>Содержимое для этой страницы еще не добавлено.</p>
+                @endif
             </div>
         </div>
     </div>
