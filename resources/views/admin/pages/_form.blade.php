@@ -70,6 +70,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/list@1.8.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/paragraph@2.10.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/image@2.8.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/delimiter@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/marker@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/table@latest"></script>
 
 
 <script>
@@ -92,13 +95,20 @@
                 header: { class: Header, inlineToolbar: true },
                 list: { class: List, inlineToolbar: true },
                 paragraph: { class: Paragraph, inlineToolbar: true },
+                delimiter: Delimiter,
+                marker: Marker,
+                table: { class: Table, inlineToolbar: true },
+
+                // ИЗМЕНЕНИЕ 2: Добавляем и настраиваем инструмент ImageTool
                 image: {
-                    class: ImageTool,
+                    class: ImageTool, // Используем класс ImageTool, который загрузился из скрипта
                     config: {
                         endpoints: {
+                            // Указываем наш бэкенд-эндпоинт для загрузки
                             byFile: '{{ route('admin.pages.upload-image') }}', 
                         },
                         additionalRequestHeaders: {
+                            // Добавляем CSRF-токен для безопасности Laravel
                             'X-CSRF-TOKEN': '{{ csrf_token() }}'
                         }
                     }

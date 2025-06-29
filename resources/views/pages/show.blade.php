@@ -6,31 +6,23 @@
 
 <div class="p-8 bg-white rounded-lg shadow sm:p-12">
 
-    {{-- Секция 1: Заголовок и основной текст с фото --}}
+    {{-- Заголовок и основной контент --}}
     <div class="max-w-3xl mx-auto text-center">
         <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl">
             {{ $page->title }}
         </h1>
     </div>
 
-    <div class="grid max-w-5xl grid-cols-1 mx-auto mt-16 @if($page->image_path) lg:grid-cols-2 @endif gap-x-8 gap-y-16">
-        {{-- Этот блок мы позже удалим, когда перейдем к загрузке изображений через Editor.js --}}
-        @if($page->image_path)
-            <div class="flex items-start">
-                <img class="object-cover w-full rounded-xl aspect-square" src="{{ Storage::url($page->image_path) }}" alt="{{ $page->title }}">
-            </div>
+    <div class="prose prose-lg text-gray-600 max-w-none">
+        @if(is_array($page->content) && !empty($page->content['blocks']))
+            @foreach($page->content['blocks'] as $block)
+                @includeIf('blocks.' . $block['type'], ['data' => (object)$block['data']])
+            @endforeach
+        @else
+            <p class="text-red-500">Ошибка загрузки контента</p>
         @endif
-
-        <div class="prose prose-lg text-gray-600 max-w-none">
-            @if(is_array($page->content) && !empty($page->content['blocks']))
-                @foreach($page->content['blocks'] as $block)
-                    @includeIf('blocks.' . $block['type'], ['data' => (object)$block['data']])
-                @endforeach
-            @else
-                <p class="text-red-500">Ошибка загрузки контента</p>
-            @endif
-        </div>
     </div>
+ 
 
     {{-- Карта (появляется, только если есть координаты) --}}
     @if($page->latitude && $page->longitude)

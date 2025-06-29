@@ -23,6 +23,8 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::get('/dashboard', function() {
         return view('admin.dashboard');
     })->name('dashboard');
+    Route::get('pages/home/edit', [AdminPageController::class, 'editHome'])->name('pages.edit-home');
+    Route::get('pages/about/edit', [AdminPageController::class, 'editAbout'])->name('pages.edit-about');
     Route::post('pages/upload-image', [AdminPageController::class, 'uploadImage'])->name('pages.upload-image');
     Route::resource('pages', AdminPageController::class);
 

@@ -34,14 +34,9 @@ class PageController extends Controller
             'content' => 'required|json', 
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048' 
         ]);
 
         $validated['content'] = json_decode($validated['content'], true);
-
-        if ($request->hasFile('image')) {
-            $validated['image_path'] = $request->file('image')->store('page_images', 'public');
-        }
 
         Page::create($validated);
 
@@ -53,27 +48,48 @@ class PageController extends Controller
         return view('admin.pages.edit', compact('page'));
     }
 
+    public function editHome(): View
+    {
+        // Находим страницу со слагом 'home' или создаем пустую, если ее вдруг нет
+        $page = Page::firstWhere('slug', 'home');
+
+        if (!$page) {
+            // Если страницы нет, возможно, сидер не отработал.
+            // Можно перенаправить или показать ошибку.
+            // В идеале, она всегда должна быть.
+            abort(404, 'Страница "Главная" не найдена. Запустите PageSeeder.');
+        }
+
+        // Используем тот же шаблон, что и для других страниц
+        return view('admin.pages.edit', compact('page'));
+    }
+
+    public function editAbout(): View
+    {
+        // Находим страницу со слагом 'about'
+        $page = Page::firstWhere('slug', 'about');
+
+        // Проверяем, существует ли страница, на случай если сидер не отработал
+        if (!$page) {
+            abort(404, 'Страница "О нас" не найдена. Запустите PageSeeder.');
+        }
+
+        // Используем тот же самый шаблон редактирования, что и для других страниц
+        return view('admin.pages.edit', compact('page'));
+    }    
+
     public function update(Request $request, Page $page): RedirectResponse
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'slug' => ['required', 'string', 'max:255', Rule::unique('pages')->ignore($page->id), Rule::notIn($this->systemPages)],
+            'slug' => ['required', 'string', 'max:255', Rule::unique('pages')->ignore($page->id)],
             'content' => 'required|json', 
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048' 
         ]);
 
         $validated['content'] = json_decode($validated['content'], true);
 
-        if ($request->hasFile('image')) {
-            if ($page->image_path) {
-                Storage::disk('public')->delete($page->image_path);
-            }
-            $validated['image_path'] = $request->file('image')->store('page_images', 'public');
-        } elseif (empty($validated['image_path'])) {
-            $validated['image_path'] = $page->image_path;
-        }
 
         $page->update($validated);
 
@@ -81,16 +97,12 @@ class PageController extends Controller
     }
 
     public function destroy(Page $page): RedirectResponse
-    {
-        if ($page->image_path) {
-            Storage::disk('public')->delete($page->image_path);
-        }
-        
+    {       
         $page->delete();
         return redirect()->route('admin.pages.index')->with('status', 'Страница успешно удалена.');
     }
 
-    // Новый метод для загрузки изображений в редактор
+    //  Метод для загрузки изображений в редактор
     public function uploadImage(Request $request)
     {
         // Валидируем файл

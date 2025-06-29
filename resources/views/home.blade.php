@@ -1,14 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Главная страница')
+@section('title', $page->title)
 
 @section('content')
 
-    <div class="mb-8 text-center">
-        <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Добро пожаловать в наше кафе!</h1>
-        <p class="max-w-2xl mx-auto mt-6 text-lg leading-8 text-gray-600">
-            Насладитесь лучшими блюдами, приготовленными с любовью. Посмотрите наше <a href="{{ route('menu') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">меню</a> или выберите одно из наших специальных предложений.
-        </p>
+    <div class="mx-auto prose prose-lg max-w-none prose-img:rounded-xl prose-img:shadow-md">
+        @if(isset($page->content['blocks']) && is_array($page->content['blocks']))
+            @foreach($page->content['blocks'] as $block)
+                @if(isset($block['type']) && view()->exists('blocks.' . $block['type']))
+                    @include('blocks.' . $block['type'], ['data' => (object)$block['data']])
+                @endif
+            @endforeach
+        @endif
     </div>
 
     <div 
