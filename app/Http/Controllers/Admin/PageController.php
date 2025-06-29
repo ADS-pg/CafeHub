@@ -50,31 +50,26 @@ class PageController extends Controller
 
     public function editHome(): View
     {
-        // Находим страницу со слагом 'home' или создаем пустую, если ее вдруг нет
+        
         $page = Page::firstWhere('slug', 'home');
 
         if (!$page) {
-            // Если страницы нет, возможно, сидер не отработал.
-            // Можно перенаправить или показать ошибку.
-            // В идеале, она всегда должна быть.
+            
             abort(404, 'Страница "Главная" не найдена. Запустите PageSeeder.');
         }
 
-        // Используем тот же шаблон, что и для других страниц
         return view('admin.pages.edit', compact('page'));
     }
 
     public function editAbout(): View
     {
-        // Находим страницу со слагом 'about'
+        
         $page = Page::firstWhere('slug', 'about');
 
-        // Проверяем, существует ли страница, на случай если сидер не отработал
         if (!$page) {
             abort(404, 'Страница "О нас" не найдена. Запустите PageSeeder.');
         }
 
-        // Используем тот же самый шаблон редактирования, что и для других страниц
         return view('admin.pages.edit', compact('page'));
     }    
 
@@ -105,7 +100,7 @@ class PageController extends Controller
     //  Метод для загрузки изображений в редактор
     public function uploadImage(Request $request)
     {
-        // Валидируем файл
+        // Валидация файла
         $validator = Validator::make($request->all(), [
             'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048'
         ]);
@@ -114,10 +109,10 @@ class PageController extends Controller
             return response()->json(['success' => 0, 'error' => $validator->errors()->first('image')]);
         }
 
-        // Сохраняем файл и получаем путь
+        // Сохранение файла и получение пути
         $path = $request->file('image')->store('editor_images', 'public');
 
-        // Возвращаем ответ в формате, который ожидает Editor.js
+        // Возвращение ответа в формате, который ожидает Editor.js
         return response()->json([
             'success' => 1,
             'file' => [

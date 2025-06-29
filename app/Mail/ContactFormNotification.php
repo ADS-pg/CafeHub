@@ -28,7 +28,7 @@ class ContactFormNotification extends Mailable
     {
         return new Envelope(
             from: new \Illuminate\Mail\Mailables\Address(config('mail.from.address'), config('mail.from.name')),
-            subject: 'Новое сообщение с контактной формы',
+            subject: 'Новое сообщение из формы обратной связи',
         );
     }
 

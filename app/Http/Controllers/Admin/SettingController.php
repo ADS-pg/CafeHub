@@ -11,7 +11,7 @@ class SettingController extends Controller
 {
     public function index()
     {
-        // Получаем все настройки в виде коллекции, где ключ - это 'key'
+        // Получение настройек в виде коллекции, где ключ - это 'key'
         $settings = Setting::pluck('value', 'key');
         return view('admin.settings.index', compact('settings'));
     }
@@ -20,16 +20,16 @@ class SettingController extends Controller
     {
         $data = $request->except('_token');
 
-        // Обрабатываем загрузку логотипа
+        // Обработка загрузки логотипа
         if ($request->hasFile('logo_path')) {
 
-            // Удаляем старый логотип, если он есть
+            // Удаление старого логотип, если он есть
             $oldLogo = Setting::where('key', 'logo_path')->value('value');
             if($oldLogo) {
                 Storage::disk('public')->delete($oldLogo);
             }
 
-            // Сохраняем новый и получаем путь
+            // Сохраняем нового и получение пуиь
             $data['logo_path'] = $request->file('logo_path')->store('site', 'public');
         }
 

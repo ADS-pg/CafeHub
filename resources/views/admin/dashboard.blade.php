@@ -13,8 +13,7 @@
         <div class="flex flex-wrap items-center gap-4 mt-4">
             <a href="{{ route('admin.pages.edit-home') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700">
                 Редактировать главную страницу
-            </a>
-            
+            </a>          
             <a href="{{ route('admin.pages.edit-about') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-green-700">
                 Редактировать страницу "О нас"
             </a>

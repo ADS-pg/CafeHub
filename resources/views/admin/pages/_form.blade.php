@@ -99,16 +99,16 @@
                 marker: Marker,
                 table: { class: Table, inlineToolbar: true },
 
-                // ИЗМЕНЕНИЕ 2: Добавляем и настраиваем инструмент ImageTool
+                //  Добавление и настройка инструмента ImageTool
                 image: {
-                    class: ImageTool, // Используем класс ImageTool, который загрузился из скрипта
+                    class: ImageTool, // Использование класса ImageTool, который загрузился из скрипта
                     config: {
                         endpoints: {
-                            // Указываем наш бэкенд-эндпоинт для загрузки
+                            // Бэкенд-эндпоинт для загрузки
                             byFile: '{{ route('admin.pages.upload-image') }}', 
                         },
                         additionalRequestHeaders: {
-                            // Добавляем CSRF-токен для безопасности Laravel
+                            // Добавление CSRF-токен для безопасности Laravel
                             'X-CSRF-TOKEN': '{{ csrf_token() }}'
                         }
                     }
