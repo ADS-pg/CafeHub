@@ -6,38 +6,82 @@
 <div class="p-6 bg-white rounded-lg shadow">
     <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
-        <div class="space-y-8">
-            {{-- Логотип --}}
-            <div>
-                <label for="logo_path" class="block text-sm font-medium leading-6 text-gray-900">Логотип сайта</label>
-                <input type="file" name="logo_path" id="logo_path" class="mt-2">
-                @if(isset($settings['logo_path']))
-                    <img src="{{ Storage::url($settings['logo_path']) }}" alt="Текущий логотип" class="h-16 mt-4">
-                @endif
+        <div class="space-y-8 divide-y divide-gray-200">
+            {{-- Секция с логотипом и телефоном --}}
+            <div class="pt-8">
+                <div><h3 class="text-lg font-medium leading-6 text-gray-900">Основные настройки</h3></div>
+                <div class="mt-6">
+                    <label for="logo_path" class="block text-sm font-medium text-gray-700">Логотип сайта</label>
+                    <input type="file" name="logo_path" id="logo_path" class="block w-full mt-1 text-sm ...">
+                    @if(isset($settings['logo_path']))
+                        <img src="{{ Storage::url($settings['logo_path']) }}" alt="Текущий логотип" class="h-12 mt-4 ...">
+                    @endif
+                </div>
+                <div class="mt-6">
+                    <label for="phone_number" class="block text-sm font-medium text-gray-700">Номер телефона</label>
+                    <input type="text" name="phone_number" id="phone_number" value="{{ old('phone_number', $settings['phone_number'] ?? '') }}" 
+                           class="block w-full max-w-xs mt-1 border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
             </div>
 
-            {{-- Телефон --}}
-            <div>
-                <label for="phone_number" class="block text-sm font-medium leading-6 text-gray-900">Номер телефона в футере</label>
-                <input type="text" name="phone_number" id="phone_number" value="{{ old('phone_number', $settings['phone_number'] ?? '') }}" class="block w-full max-w-xs mt-2 ...">
-            </div>
+            <div 
+                class="pt-8"
+                x-data='{ 
+                    links: @json(json_decode(old('social_links', $settings['social_links'] ?? '[]'))),
+                    addLink() { this.links.push({ name: "vk", url: "" }); },
+                    removeLink(index) { this.links.splice(index, 1); }
+                }'
+            >
+                <div>
+                    <h3 class="text-lg font-medium leading-6 text-gray-900">Ссылки на социальные сети</h3>
+                    <p class="mt-1 text-sm text-gray-500">Добавляйте и редактируйте ссылки.</p>
+                </div>
 
-            {{-- Ссылки на соцсети --}}
-            <div>
-                <label for="vk_link" class="block text-sm font-medium leading-6 text-gray-900">Ссылка на ВКонтакте</label>
-                <input type="url" name="vk_link" id="vk_link" value="{{ old('vk_link', $settings['vk_link'] ?? '#') }}" class="block w-full max-w-xs mt-2 ...">
-            </div>
-            <div>
-                <label for="telegram_link" class="block text-sm font-medium leading-6 text-gray-900">Ссылка на Телеграм</label>
-                <input type="url" name="telegram_link" id="telegram_link" value="{{ old('telegram_link', $settings['telegram_link'] ?? '#') }}" class="block w-full max-w-xs mt-2 ...">
+                {{-- Скрытое поле, которое будет отправлять на сервер весь массив ссылок в виде JSON --}}
+                <input type="hidden" name="social_links" :value="JSON.stringify(links)">
+                
+                {{-- Цикл для отображения полей ввода --}}
+                <div class="mt-4 space-y-4">
+                    <template x-for="(link, index) in links" :key="index">
+                        <div class="flex items-end p-4 space-x-4 border rounded-md">
+                            {{-- Выбор иконки --}}
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium text-gray-700">Соцсеть</label>
+                                <select x-model="link.name" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm ...">
+                                    <option value="vk">ВКонтакте</option>
+                                    <option value="telegram">Телеграм</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="instagram">Instagram</option>
+                                </select>
+                            </div>
+                            {{-- Поле для URL --}}
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium text-gray-700">URL-адрес</label>
+                                <input type="url" x-model="link.url" placeholder="https://..." class="block w-full mt-1 border-gray-300 rounded-md shadow-sm ...">
+                            </div>
+                            {{-- Кнопка удаления --}}
+                            <button @click="removeLink(index)" type="button" class="p-2 text-gray-400 bg-gray-100 rounded-md hover:text-red-600 hover:bg-red-50">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </div>
+                    </template>
+                </div>
+
+                {{-- Кнопка добавления новой ссылки --}}
+                <button @click="addLink()" type="button" class="inline-flex items-center px-4 py-2 mt-4 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm ...">
+                    Добавить ссылку
+                </button>
             </div>
         </div>
 
-        <div class="pt-5 mt-6 border-t border-gray-200">
+        <div class="pt-5 mt-6">
             <div class="flex justify-end">
-                <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-md shadow-sm ...">Сохранить настройки</button>
+                <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-md shadow-sm ...">Сохранить</button>
             </div>
         </div>
     </form>
 </div>
 @endsection
+
+    
+    

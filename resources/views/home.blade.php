@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <div class="mx-auto prose prose-lg max-w-none prose-img:rounded-xl prose-img:shadow-md">
+    <div class="mx-auto prose prose-lg text-center max-w-none prose-img:rounded-xl prose-img:shadow-md">
         @if(isset($page->content['blocks']) && is_array($page->content['blocks']))
             @foreach($page->content['blocks'] as $block)
                 @if(isset($block['type']) && view()->exists('blocks.' . $block['type']))

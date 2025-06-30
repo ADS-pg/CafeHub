@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Наше кафе')</title>
+    <title>@yield('title', $siteSettings['site_name'] ?? 'Наше кафе')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -16,8 +16,10 @@
     <nav class="flex items-center justify-between p-6 mx-auto max-w-7xl lg:px-8" aria-label="Global">
         <div class="flex lg:flex-1">
             <a href="{{ route('home') }}" class="-m-1.5 p-1.5">
-                <span class="sr-only">Наше кафе</span>
-                <img class="w-auto h-10" src="{{ asset('images/logo.png') }}" alt="Логотип CafeHub">
+                <span class="sr-only">{{ $siteSettings['site_name'] ?? 'Наше кафе' }}</span>
+                <img class="w-auto h-10" 
+                     src="{{ isset($siteSettings['logo_path']) ? Storage::url($siteSettings['logo_path']) : asset('images/logo.png') }}" 
+                     alt="Логотип {{ $siteSettings['site_name'] ?? 'CafeHub' }}">
             </a>
         </div>
         {{-- Кнопка мобильного меню --}}
@@ -110,29 +112,43 @@
 
         <div class="mt-8 md:order-1 md:mt-0">
             <p class="text-xs leading-5 text-center text-gray-500">
-                &copy; {{ date('Y') }} CafeHub. Все права защищены.
+                &copy; {{ date('Y') }} {{ $siteSettings['site_name'] ?? 'CafeHub' }}. Все права защищены.
             </p>
         </div>
         
         <div class="mt-8 text-center md:order-3 md:mt-0 md:text-left">
-            <a href="tel:+79991234567" class="text-sm leading-5 text-gray-600 hover:text-indigo-600">
-                Наш телефон: +7 (999) 123-45-67
+            @if(!empty($siteSettings['phone_number']))
+            <a href="tel:{{ $siteSettings['phone_number'] }}" class="text-sm leading-5 text-gray-600 hover:text-indigo-600">
+                Наш телефон: {{ $siteSettings['phone_number'] }}
             </a>
+            @endif
         </div>
         
         <div class="flex justify-center mt-8 space-x-6 md:order-2 md:mt-0">
-            <a href="#" class="text-gray-400 hover:text-gray-500">
-                <span class="sr-only">ВКонтакте</span>
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12Z" clip-rule="evenodd" />
-                </svg>
-            </a>
-            <a href="#" class="text-gray-400 hover:text-gray-500">
-                <span class="sr-only">Телеграмм</span>
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M11.944 0C5.356 0 0 5.356 0 11.944s5.356 11.944 11.944 11.944 11.944-5.356 11.944-11.944S18.532 0 11.944 0Zm5.626 8.257-1.435 6.742c-.158.74-.56 1.033-1.18.642l-2.227-1.632-1.082 1.042c-.12.12-.225.224-.459.224l.166-2.285 4.21-3.824c.188-.168-.03-.26-.28-.094l-5.18 3.25-2.21-.688c-.76-.234-1.038-.888.24-1.313l10.426-4.045c.63-.24 1.15.145.964.91Z" />
-                </svg>
-            </a>
+            @if(isset($siteSettings['social_links']))
+                @foreach(json_decode($siteSettings['social_links']) as $link)
+                    <a href="{{ $link->url }}" target="_blank" class="text-gray-400 hover:text-gray-500">
+                        @switch($link->name)
+                            @case('vk')
+                                <span class="sr-only">ВКонтакте</span>
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">...</svg>
+                                @break
+                            @case('telegram')
+                                <span class="sr-only">Телеграмм</span>
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">...</svg>
+                                @break
+                            @case('youtube')
+                                <span class="sr-only">YouTube</span>
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">...</svg>
+                                @break
+                            @case('instagram')
+                                <span class="sr-only">Instagram</span>
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">...</svg>
+                                @break
+                        @endswitch
+                    </a>
+                @endforeach
+            @endif
         </div>
     </div>
 </footer>

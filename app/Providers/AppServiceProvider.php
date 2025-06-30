@@ -16,14 +16,19 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        View::composer('*', function ($view) {
+        try {
+            View::composer('*', function ($view) {
+               
+                $systemSlugs = ['home', 'about'];
+                
+                $navPages = Page::whereNotIn('slug', $systemSlugs)->get();
+                
+                $siteSettings = Setting::pluck('value', 'key');
 
-            $systemSlugs = ['home', 'about'];
-            $navPages = Page::whereNotIn('slug', $systemSlugs)->get();      
-            $view->with('navPages', $navPages);
-
-            $siteSettings = Setting::pluck('value', 'key');
-            $view->with('siteSettings', $siteSettings);
-        });
+                $view->with(compact('navPages', 'siteSettings'));
+            });
+        } catch (\Exception $e) {
+            
+        }
     }
 }
