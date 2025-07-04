@@ -35,6 +35,61 @@
         </div>
     </div>
 
+    <div 
+        class="pt-8 mt-8 border-t border-gray-200"
+        x-data="slidesManager()"
+    >
+        <div>
+            <h3 class="text-lg font-medium leading-6 text-gray-900">Слайды на главной странице</h3>
+            <p class="mt-1 text-sm text-gray-500">Управляйте слайдами, которые отображаются в карусели.</p>
+        </div>
+
+        <div class="mt-4 space-y-6">
+            <template x-for="(slide, index) in slides" :key="index">
+                <div class="relative p-4 border-2 border-dashed rounded-md">
+                    <button @click="removeSlide(index)" type="button" class="absolute p-1 text-gray-400 bg-gray-100 rounded-full top-2 right-2 hover:bg-red-100 hover:text-red-700">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        <div class="space-y-4">
+                            <div>
+                                <label :for="'slide_title_' + index" class="block text-sm font-medium text-gray-700">Заголовок слайда</label>
+                                <input type="text" :name="'meta[slides]['+index+'][title]'" :id="'slide_title_' + index" x-model="slide.title" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label :for="'slide_text_' + index" class="block text-sm font-medium text-gray-700">Текст слайда</label>
+                                <textarea :name="'meta[slides]['+index+'][text]'" :id="'slide_text_' + index" x-model="slide.text" rows="3" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"></textarea>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label :for="'slide_button_text_' + index" class="block text-sm font-medium text-gray-700">Текст кнопки</label>
+                                <input type="text" :name="'meta[slides]['+index+'][button_text]'" :id="'slide_button_text_' + index" x-model="slide.button_text" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label :for="'slide_button_url_' + index" class="block text-sm font-medium text-gray-700">URL кнопки</label>
+                                <input type="text" :name="'meta[slides]['+index+'][button_url]'" :id="'slide_button_url_' + index" x-model="slide.button_url" placeholder="/menu" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label :for="'slide_image_' + index" class="block text-sm font-medium text-gray-700">Изображение слайда</label>
+                        <input type="file" :name="'meta[slides]['+index+'][image]'" :id="'slide_image_' + index" class="block w-full mt-1 text-sm text-gray-900 border border-gray-300 rounded-md cursor-pointer bg-gray-50 focus:outline-none">
+                        <input type="hidden" :name="'meta[slides]['+index+'][image_path]'" x-model="slide.image_path">
+                        <img x-show="slide.image_path" :src="'/storage/' + slide.image_path" class="h-20 mt-2 rounded">
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <button @click="addSlide()" type="button" class="inline-flex items-center px-4 py-2 mt-4 text-sm font-medium text-white bg-indigo-600 rounded-md shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600">
+            Добавить слайд
+        </button>
+    </div>
+
     <div class="grid grid-cols-1 mt-6 gap-x-6 gap-y-8 sm:grid-cols-6">
         <div class="sm:col-span-3">
             <label for="latitude" class="block text-sm font-medium leading-6 text-gray-900">Широта</label>
@@ -54,7 +109,7 @@
             @error('longitude')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
         </div>
     </div>
-    <p class="mt-2 text-xs text-gray-500">Координаты можно узнать, найдя место на Яндекс.Картах, кликнув правой кнопкой мыши и выбрав "Что здесь?".</p>
+    <p class="mt-2 text-xs text-gray-500">Координаты можно узнать, найдя место на Яндекс.Картах, кликнув правой кнопкой мыши и выбрав "Что здесь?"</p>
 
     <div class="flex items-center justify-end mt-6 gap-x-6">
         <a href="{{ route('admin.pages.index') }}" class="text-sm font-semibold leading-6 text-gray-900">Отмена</a>
@@ -74,6 +129,31 @@
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/marker@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/table@latest"></script>
 
+
+<script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('slidesManager', () => ({
+            slides: @json(old('meta.slides', $page->meta['slides'] ?? [])),
+            addSlide() {
+                console.log('Добавление слайда');
+                this.slides.push({ 
+                    image_path: '', 
+                    title: '', 
+                    text: '', 
+                    button_text: '', 
+                    button_url: '' 
+                });
+            },
+            removeSlide(index) {
+                console.log('Удаление слайда с индексом:', index);
+                this.slides.splice(index, 1);
+            },
+            init() {
+                console.log('Компонент управления слайдами инициализирован с данными:', this.slides);
+            }
+        }));
+    });
+</script>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {

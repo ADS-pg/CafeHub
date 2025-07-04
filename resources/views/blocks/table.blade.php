@@ -1,12 +1,12 @@
 <div class="my-6 overflow-x-auto">
-    <table class="min-w-full border border-collapse border-gray-200 divide-y divide-gray-200">
+    <table class="min-w-full border border-collapse border-gray-300 divide-y divide-gray-900">
         {{-- Проверка, есть ли у таблицы заголовки --}}
         @if($data->withHeadings)
-            <thead class="bg-gray-50">
+            <thead class="bg-gray-700">
                 <tr>
                     {{-- Первая строка данных - заголовки --}}
                     @foreach(array_shift($data->content) as $heading)
-                        <th scope="col" class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                        <th scope="col" class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-900 uppercase">
                             {!! $heading !!}
                         </th>
                     @endforeach
@@ -14,7 +14,7 @@
             </thead>
         @endif
 
-        <tbody class="bg-white divide-y divide-gray-200">
+        <tbody class="bg-white divide-y divide-gray-300">
             {{-- Перебор оставшихся строк с данными --}}
             @foreach($data->content as $row)
                 <tr>

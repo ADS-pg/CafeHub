@@ -1,1 +1,1 @@
-<p class="my-4 leading-relaxed">{!! $data->text !!}</p>
+<p class="my-4 leading-relaxed text-justify">{!! $data->text !!}</p>

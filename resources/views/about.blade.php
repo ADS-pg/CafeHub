@@ -7,13 +7,13 @@
 <div class="p-8 bg-white rounded-lg shadow sm:p-12">
 
     {{-- Заголовок и основной текст с фото --}}
-    <div class="max-w-3xl mx-auto text-center">
-        <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+    <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
             {{ $page->title }}
-        </h1>
+        </h2>
     </div>
 
-    <div class="grid max-w-5xl grid-cols-1 mx-auto mt-16 lg:grid-cols-2 gap-x-8 gap-y-16">
+    <div class="grid max-w-2xl grid-cols-1 mx-auto mt-32 lg:grid-cols-2 gap-x-8 gap-y-16">
         <div class="flex items-start">
             <img class="object-cover w-full rounded-xl aspect-square"
                  src="{{ asset('images/about-us-photo.jpg') }}"
@@ -21,8 +21,7 @@
         </div>
 
         <div>
-            {{-- Вместо прямого вывода используется рендерер блоков.
-                Он будет перебирать JSON-контент и подключать нужные шаблоны.--}}
+            {{-- Используется рендерер блоков, который перебирает JSON-контент и подключает нужные шаблоны --}}
             <div class="prose prose-lg text-gray-600 max-w-none">
                 @if(isset($page->content['blocks']) && is_array($page->content['blocks']))
                     @foreach($page->content['blocks'] as $block)
@@ -37,12 +36,12 @@
         </div>
     </div>
 
-    {{--  Карта  --}}
+    {{-- Карта --}}
     @if($page->latitude && $page->longitude)
 
         <div class="my-12 border-t border-gray-200 sm:my-16">
             <div class="max-w-3xl mx-auto mt-12 text-center sm:mt-16">
-                <h2 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Мы на карте</h2>
+                <h2 class="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">Мы на карте</h2>
             </div>
             
             <div class="max-w-5xl mx-auto mt-12">

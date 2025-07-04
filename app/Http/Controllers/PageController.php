@@ -15,6 +15,12 @@ class PageController extends Controller
         return view('home', compact('page'));
     }
 
+    public function contact(): View
+    {
+        $page = Page::where('slug', 'contact')->firstOrFail();
+        return view('contact', compact('page'));
+    }
+
     public function show(Page $page): View
     {
         return view('pages.show', compact('page'));

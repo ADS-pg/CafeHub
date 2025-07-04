@@ -22,6 +22,10 @@
                     <input type="text" name="phone_number" id="phone_number" value="{{ old('phone_number', $settings['phone_number'] ?? '') }}" 
                            class="block w-full max-w-xs mt-1 border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                 </div>
+                <div class="mt-6">
+                    <label for="contact_form_email" class="block text-sm font-medium text-gray-700">Email для получения сообщений из обратной формы</label>
+                    <input type="email" name="contact_form_email" id="contact_form_email" value="{{ old('contact_form_email', $settings['contact_form_email'] ?? '') }}" class="block w-full max-w-xs mt-1 border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>    
             </div>
 
             <div 
@@ -34,7 +38,7 @@
             >
                 <div>
                     <h3 class="text-lg font-medium leading-6 text-gray-900">Ссылки на социальные сети</h3>
-                    <p class="mt-1 text-sm text-gray-500">Добавляйте и редактируйте ссылки.</p>
+                    <p class="mt-1 text-sm text-gray-500">Добавляйте и редактируйте ссылки на социальные сети.</p>
                 </div>
 
                 {{-- Скрытое поле, которое будет отправлять на сервер весь массив ссылок в виде JSON --}}
@@ -67,18 +71,19 @@
                     </template>
                 </div>
 
-                {{-- Кнопка добавления новой ссылки --}}
-                <button @click="addLink()" type="button" class="inline-flex items-center px-4 py-2 mt-4 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm ...">
-                    Добавить ссылку
-                </button>
+                {{-- Кнопки добавления новой ссылки и сохранения--}}
+                <div class="flex justify-between">
+                    <button @click="addLink()" type="button" class="inline-flex items-center px-4 py-2 mt-4 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        Добавить ссылку
+                    </button>
+
+                    <button type="submit" class="inline-flex items-center px-4 py-2 mt-4 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        Сохранить
+                    </button>
+                </div>
             </div>
         </div>
 
-        <div class="pt-5 mt-6">
-            <div class="flex justify-end">
-                <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-md shadow-sm ...">Сохранить</button>
-            </div>
-        </div>
     </form>
 </div>
 @endsection

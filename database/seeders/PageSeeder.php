@@ -37,7 +37,25 @@ class PageSeeder extends Seeder
             'version' => '2.29.1'
         ]);
 
+        $contactContent = json_encode([
+            'time' => now()->timestamp,
+            'blocks' => [
+                [
+                    'id' => 'ghi3',
+                    'type' => 'header',
+                    'data' => [ 'text' => 'Контакты', 'level' => 2 ]
+                ],
+                [
+                    'id' => 'jk14',
+                    'type' => 'paragraph',
+                    'data' => [ 'text' => 'Следите за нашими новостями и акциями в социальных сетях.' ]
+                ]
+            ],
+            'version' => '2.29.1'
+        ]);
+
         Page::updateOrCreate(['slug' => 'home'], ['title' => 'Главная', 'content' => $homeContent]);
         Page::updateOrCreate(['slug' => 'about'], ['title' => 'О нас', 'content' => $aboutContent]);
+        Page::updateOrCreate(['slug' => 'contact'], ['title' => 'Контакты', 'content' => $contactContent]);
     }
 }

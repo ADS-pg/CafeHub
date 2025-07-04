@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
         try {
             View::composer('*', function ($view) {
                
-                $systemSlugs = ['home', 'about'];
+                $systemSlugs = ['home', 'about', 'contact'];
                 
                 $navPages = Page::whereNotIn('slug', $systemSlugs)->get();
                 

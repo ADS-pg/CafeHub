@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
+use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -13,11 +14,6 @@ use Illuminate\View\View;
 
 class ContactController extends Controller
 {
-    public function showForm(): View
-    {
-        return view('contact');
-    }
-
     public function submitForm(Request $request): RedirectResponse
     {
         $validatedData = $request->validate([
@@ -37,8 +33,14 @@ class ContactController extends Controller
 
         $message = ContactMessage::create($validatedData);
 
+        $recipientEmail = Setting::where('key', 'contact_form_email')->value('value');
+
+        if (empty($recipientEmail)) {
+            $recipientEmail = config('mail.from.address');
+        }
+
         try {
-            Mail::to('admin@admin.com')->send(new ContactFormNotification($message->toArray()));
+            Mail::to($recipientEmail)->send(new ContactFormNotification($message->toArray()));
         } catch (\Exception $e) {
             Log::error('Mail sending failed: ' . $e->getMessage());
         }

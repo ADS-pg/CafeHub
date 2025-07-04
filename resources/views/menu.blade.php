@@ -5,7 +5,7 @@
 @section('content')
     <div class="bg-white rounded-lg shadow">
         <div class="max-w-2xl px-4 py-12 mx-auto sm:px-6 sm:py-16 lg:max-w-7xl lg:px-8">
-            <h1 class="mb-12 text-3xl font-bold tracking-tight text-center text-gray-900">Меню</h1>
+            <h1 class="mb-8 text-3xl font-bold tracking-tight text-center text-gray-900">Меню</h1>
 
             @forelse($categories as $category)
                 <div class="mb-16">

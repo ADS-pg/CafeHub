@@ -11,7 +11,6 @@ class SettingController extends Controller
 {
     public function index()
     {
-        // Получение настроек в виде коллекции, где ключ - это 'key'
         $settings = Setting::pluck('value', 'key');
         return view('admin.settings.index', compact('settings'));
     }
@@ -21,6 +20,7 @@ class SettingController extends Controller
         // Валидация основных полей
         $request->validate([
             'phone_number' => 'nullable|string|max:255',
+            'contact_form_email' => 'nullable|email|max:255',
             'logo_path' => 'nullable|image|max:2048',
             'social_links' => 'nullable|json' 
         ]);

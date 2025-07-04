@@ -7,13 +7,13 @@
 <div class="p-8 bg-white rounded-lg shadow sm:p-12">
 
     {{-- Заголовок и основной контент --}}
-    <div class="max-w-3xl mx-auto text-center">
-        <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+    <div class="max-w-2xl mx-auto text-center">
+        <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
             {{ $page->title }}
         </h1>
     </div>
 
-    <div class="prose prose-lg text-gray-600 max-w-none">
+    <div class="mt-12 prose prose-lg text-gray-600 max-w-none">
         @if(is_array($page->content) && !empty($page->content['blocks']))
             @foreach($page->content['blocks'] as $block)
                 @includeIf('blocks.' . $block['type'], ['data' => (object)$block['data']])
@@ -28,7 +28,7 @@
     @if($page->latitude && $page->longitude)
         <div class="my-12 border-t border-gray-200 sm:my-16">
             <div class="max-w-3xl mx-auto mt-12 text-center sm:mt-16">
-                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Мы на карте</h2>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-3xl">Мы на карте</h2>
             </div>
             
             <div class="max-w-5xl mx-auto mt-12">
