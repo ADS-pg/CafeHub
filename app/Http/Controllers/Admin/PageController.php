@@ -8,12 +8,12 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Storage; 
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class PageController extends Controller
 {
-    protected array $systemPages = ['home', 'about', 'contact']; 
+    protected array $systemPages = ['home', 'about', 'contact'];
 
     public function index(): View
     {
@@ -31,10 +31,13 @@ class PageController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => ['required', 'string', 'max:255', 'unique:pages,slug', Rule::notIn($this->systemPages)],
-            'content' => 'required|json', 
+            'content' => 'required|json',
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
         ]);
+
+        // Обрабатываем и добавляем данные слайдов
+        $validated['meta'] = $this->processSlides($request);
 
         Page::create($validated);
 
@@ -59,7 +62,7 @@ class PageController extends Controller
         if (!$page) { abort(404, 'Страница "О нас" не найдена. Запустите PageSeeder.'); }
         return view('admin.pages.edit', compact('page'));
     }
-    
+
     public function editContact(): View
     {
         $page = Page::firstWhere('slug', 'contact');
@@ -72,75 +75,92 @@ class PageController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => ['required', 'string', 'max:255', Rule::unique('pages')->ignore($page->id)],
-            'content' => 'required|json', 
+            'content' => 'required|json',
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
-            'meta.slides' => 'nullable|array',
-            'meta.slides.*.title' => 'required|string|max:255',
-            'meta.slides.*.text' => 'nullable|string',
-            'meta.slides.*.button_text' => 'nullable|string',
-            'meta.slides.*.button_url' => 'nullable|string',
-            'meta.slides.*.image' => 'nullable|image|max:2048',
         ]);
-
-        // Получение старых слайдов из БД
-        $oldSlides = $page->meta['slides'] ?? [];
-        $oldImagePaths = collect($oldSlides)->pluck('image_path')->filter()->all();
         
-        // Получение новых слайдов из формы
-        $newSlides = $request->input('meta.slides', []);
-        
-        // Получение новых путей к изображениям из отправленной формы
-        $newImagePaths = collect($newSlides)->pluck('image_path')->filter()->all();
+        // Получаем текущие слайды для сравнения изображений
+        $existingSlides = $page->meta['slides'] ?? [];
 
-        // Определение ненужных файлов
-        $imagesToDelete = array_diff($oldImagePaths, $newImagePaths);
-
-        // Удаление ненужных файлов
-        if (!empty($imagesToDelete)) {
-            Storage::disk('public')->delete($imagesToDelete);
-        }
-        // Обработка слайдов
-        if (isset($validated['meta']['slides']) && !empty($newSlides)) {
-            $slidesData = [];
-            foreach ($newSlides as $index => $slideData) {
-                $imagePath = $slideData['image_path'] ?? null;
-
-                // Проверка загруженного изображения
-                if ($request->hasFile("meta.slides.{$index}.image")) {
-                    // Удаление старого изображения при его наличии
-                    if ($imagePath && in_array($imagePath, $oldImagePaths)) {
-                        Storage::disk('public')->delete($imagePath);
-                    }
-                    $imagePath = $request->file("meta.slides.{$index}.image")->store('carousel', 'public');
-                } elseif (isset($oldSlides[$index]['image_path'])) {
-                    // Если новое изображение не загружено - сохраняем старый путь
-                    $imagePath = $oldSlides[$index]['image_path'];
-                }
-
-                $slidesData[] = [
-                    'image_path' => $imagePath,
-                    'title' => $slideData['title'],
-                    'text' => $slideData['text'] ?? '',
-                    'button_text' => $slideData['button_text'] ?? '',
-                    'button_url' => $slideData['button_url'] ?? '',
-                ];
-            }
-            $validated['meta']['slides'] = $slidesData;
-        } else {
-            $validated['meta']['slides'] = [];
-            if (!empty($oldImagePaths)) {
-                Storage::disk('public')->delete($oldImagePaths);
-            }
-        }
+        // Обрабатываем и добавляем данные слайдов
+        $validated['meta'] = $this->processSlides($request, $existingSlides);
 
         $page->update($validated);
 
         return redirect()->back()->with('status', 'Страница успешно обновлена.');
     }
 
+    /**
+     * Обрабатывает загрузку слайдов, валидацию и удаление старых изображений.
+     */
+    private function processSlides(Request $request, array $existingSlides = []): array
+    {
+        // Валидация данных слайдов
+        $request->validate([
+            'meta.slides' => 'nullable|array',
+            'meta.slides.*.title' => 'required_with:meta.slides|string|max:255',
+            'meta.slides.*.text' => 'nullable|string',
+            'meta.slides.*.button_text' => 'nullable|string',
+            'meta.slides.*.button_url' => 'nullable|string',
+            'meta.slides.*.image' => 'nullable|image|max:2048',
+        ]);
+
+        if (!$request->has('meta.slides')) {
+            // Если слайдов нет в запросе, удаляем все старые изображения и возвращаем пустой массив
+            $oldImagePaths = collect($existingSlides)->pluck('image_path')->filter();
+            Storage::disk('public')->delete($oldImagePaths->all());
+            return ['slides' => []];
+        }
+
+        $newSlidesData = [];
+        $newImagePaths = []; // Собираем пути к новым и сохраненным изображениям
+        $submittedSlides = $request->input('meta.slides', []);
+
+        foreach ($submittedSlides as $index => $slideData) {
+            $imagePath = $slideData['image_path'] ?? null;
+
+            // Если загружен новый файл для слайда
+            if ($request->hasFile("meta.slides.{$index}.image")) {
+                // Удаляем старый файл, если он был
+                if ($imagePath) {
+                    Storage::disk('public')->delete($imagePath);
+                }
+                // Сохраняем новый и обновляем путь
+                $imagePath = $request->file("meta.slides.{$index}.image")->store('carousel', 'public');
+            }
+
+            if ($imagePath) {
+                $newImagePaths[] = $imagePath;
+            }
+
+            // Собираем итоговые данные для слайда
+            $newSlidesData[] = [
+                'image_path'  => $imagePath,
+                'title'       => $slideData['title'],
+                'text'        => $slideData['text'],
+                'button_text' => $slideData['button_text'],
+                'button_url'  => $slideData['button_url'],
+            ];
+        }
+
+        // Определяем и удаляем изображения, которых больше нет в слайдере
+        $oldImagePaths = collect($existingSlides)->pluck('image_path')->filter();
+        $imagesToDelete = $oldImagePaths->diff($newImagePaths);
+        Storage::disk('public')->delete($imagesToDelete->all());
+
+        return ['slides' => $newSlidesData];
+    }
+
+
     public function destroy(Page $page): RedirectResponse
-    { 
+    {
+        // Перед удалением страницы, удаляем связанные изображения слайдера
+        if (isset($page->meta['slides'])) {
+            $imagePaths = collect($page->meta['slides'])->pluck('image_path')->filter();
+            Storage::disk('public')->delete($imagePaths->all());
+        }
+
         $page->delete();
         return redirect()->route('admin.pages.index')->with('status', 'Страница успешно удалена.');
     }
@@ -159,7 +179,7 @@ class PageController extends Controller
 
         return response()->json([
             'success' => 1,
-            'file' => [ 'url' => Storage::url($path) ]
+            'file' => ['url' => Storage::url($path)]
         ]);
     }
 }
