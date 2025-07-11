@@ -37,6 +37,7 @@
             <a href="{{ route('home') }}" class="text-sm font-semibold leading-6 text-gray-900">Главная</a>
             <a href="{{ route('menu') }}" class="text-sm font-semibold leading-6 text-gray-900">Меню</a>
             <a href="{{ route('about') }}" class="text-sm font-semibold leading-6 text-gray-900">О нас</a>
+            <a href="{{ route('reviews.index')}}" class="text-sm font-semibold leading-6 text-gray-900">Отзывы</a>
             <a href="{{ route('contact.form') }}" class="text-sm font-semibold leading-6 text-gray-900">Контакты</a>
 
             @if(isset($navPages) && $navPages->count() > 0)
@@ -48,7 +49,7 @@
         </div>
         <div class="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-x-6">
              @auth
-                <a href="{{ route('admin.dashboard') }}" class="text-sm font-semibold leading-6 text-gray-900">Админ-панель <span aria-hidden="true"></span></a>
+                <a href="{{ route('admin.dashboard') }}" class="text-sm font-semibold leading-6 text-gray-900">Админ панель <span aria-hidden="true"></span></a>
             @else
                 <a href="{{ route('login') }}" class="text-sm font-semibold leading-6 text-gray-900">Войти <span aria-hidden="true"></span></a>
             @endauth
@@ -77,6 +78,7 @@
                         <a href="{{ route('home') }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">Главная</a>
                         <a href="{{ route('menu') }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">Меню</a>
                         <a href="{{ route('about') }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">О нас</a>
+                        <a href="{{ route('reviews.index')}}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">Отзывы</a>
                         <a href="{{ route('contact.form') }}" class="block px-3 py-2 -mx-3 text-base font-semibold leading-7 text-gray-900 rounded-lg hover:bg-gray-50">Контакты</a>
 
                         @if(isset($navPages) && $navPages->count() > 0)
@@ -88,7 +90,7 @@
                     </div>
                     <div class="py-6">
                          @auth
-                            <a href="{{ route('admin.dashboard') }}" class="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Админ-панель</a>
+                            <a href="{{ route('admin.dashboard') }}" class="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Админ панель</a>
                         @else
                             <a href="{{ route('login') }}" class="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Войти</a>
                         @endauth

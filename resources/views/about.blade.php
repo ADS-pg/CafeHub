@@ -7,21 +7,19 @@
 <div class="p-8 bg-white rounded-lg shadow sm:p-12">
 
     {{-- Заголовок и основной текст с фото --}}
-    <div class="max-w-2xl mx-auto text-center">
-        <h2 class="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
+    <div class="max-w-3xl mx-auto text-center">
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             {{ $page->title }}
-        </h2>
+        </h1>
     </div>
 
-    <div class="grid max-w-2xl grid-cols-1 mx-auto mt-32 lg:grid-cols-2 gap-x-8 gap-y-16">
+    <div class="grid max-w-5xl grid-cols-1 mx-auto mt-16 lg:grid-cols-2 gap-x-8 gap-y-16">
         <div class="flex items-start">
             <img class="object-cover w-full rounded-xl aspect-square"
                  src="{{ asset('images/about-us-photo.jpg') }}"
                  alt="Интерьер кафе CafeHub">
         </div>
-
         <div>
-            {{-- Используется рендерер блоков, который перебирает JSON-контент и подключает нужные шаблоны --}}
             <div class="prose prose-lg text-gray-600 max-w-none">
                 @if(isset($page->content['blocks']) && is_array($page->content['blocks']))
                     @foreach($page->content['blocks'] as $block)
@@ -36,12 +34,45 @@
         </div>
     </div>
 
-    {{-- Карта --}}
-    @if($page->latitude && $page->longitude)
+    {{-- Виджет отзывов с Яндекс.Карт --}}
+    @if(!empty($siteSettings['yandex_organization_id']))
+    <div class="my-12 border-t border-gray-200 sm:my-16">
+        <div class="max-w-3xl mx-auto mt-12 text-center sm:mt-16">
+            <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Что о нас говорят</h2>
+            <p class="mt-4 text-lg leading-8 text-gray-600">
+                Реальные отзывы наших гостей с Яндекс.Карт.
+            </p>
+        </div>
+        
+        <div class="max-w-xl mx-auto mt-12">
+            {{-- Адаптивная обертка для iframe --}}
+            <div class="relative overflow-hidden shadow-xl rounded-xl ring-1 ring-gray-900/5" style="padding-bottom: 142.857%;">
+                <iframe 
+                    class="absolute top-0 left-0 w-full h-full border-0"
+                    src="https://yandex.ru/maps-reviews-widget/{{ $siteSettings['yandex_organization_id'] }}?comments"
+                    title="Отзывы о {{ $siteSettings['site_name'] ?? 'Нашем кафе' }} на Яндекс.Картах"
+                    loading="lazy">
+                </iframe>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <a 
+                    href="https://yandex.ru/maps/org/{{ $siteSettings['yandex_organization_id'] }}/#reviews" 
+                    target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-[#fc3f1d] rounded-md hover:bg-[#d0351a]">
+                    Читать все отзывы на Яндекс.Картах
+                    <svg class="w-4 h-4 ml-2" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+    @endif
 
+    {{-- Интерактивная карта --}}
+    @if($page->latitude && $page->longitude)
         <div class="my-12 border-t border-gray-200 sm:my-16">
             <div class="max-w-3xl mx-auto mt-12 text-center sm:mt-16">
-                <h2 class="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">Мы на карте</h2>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Мы на карте</h2>
             </div>
             
             <div class="max-w-5xl mx-auto mt-12">
@@ -62,9 +93,8 @@
 
 @push('scripts')
     @if($page->latitude && $page->longitude)
-        {{-- Скрипты для карты --}}
         <script>
-            window.initYandexMap = function() {
+            function initYandexMap() {
                 ymaps.ready(function () {
                     const map = new ymaps.Map('map', {
                         center: [{{ (float)$page->latitude }}, {{ (float)$page->longitude }}],
@@ -84,13 +114,7 @@
                             iconLayout: 'default#image',
                             iconImageHref: '{{ asset('images/logo.png') }}',
                             iconImageSize: [50, 50],
-                            iconImageOffset: [-25, -50],
-                            balloonShadow: false,
-                            balloonLayout: "default#imageWithContent",
-                            balloonContentSize: [300, 150],
-                            balloonAutoPan: true,
-                            hideIconOnBalloonOpen: false,
-                            balloonOffset: [0, -60]
+                            iconImageOffset: [-25, -50]
                         }
                     );
 

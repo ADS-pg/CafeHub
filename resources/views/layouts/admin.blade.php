@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Админ-панель - @yield('title', 'Dashboard')</title>
+    <title>Админ панель - @yield('title', 'Dashboard')</title>
     
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/trix@2.0.8/dist/trix.css">
 
@@ -56,7 +56,7 @@
         <div class="flex flex-col flex-grow pt-5 overflow-y-auto bg-white border-r border-gray-200">
             <div class="flex items-center flex-shrink-0 px-4">
                 <img class="w-auto h-8" src="{{ asset('images/icons.png') }}" alt="Аватар CafeHub">
-                 <span class="ml-3 font-bold">Админ-панель</span>
+                 <span class="ml-3 font-bold">Админ панель</span>
             </div>
             <div class="flex flex-col flex-grow mt-5">
                 @include('layouts.partials.admin-nav')

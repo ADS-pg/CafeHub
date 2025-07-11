@@ -25,7 +25,13 @@
                 <div class="mt-6">
                     <label for="contact_form_email" class="block text-sm font-medium text-gray-700">Email для получения сообщений из обратной формы</label>
                     <input type="email" name="contact_form_email" id="contact_form_email" value="{{ old('contact_form_email', $settings['contact_form_email'] ?? '') }}" class="block w-full max-w-xs mt-1 border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                </div>    
+                </div> 
+                
+                <div class="mt-6">
+                    <label for="yandex_organization_id" class="block text-sm font-medium text-gray-700">ID организации на Яндекс.Картах</label>
+                    <input type="text" name="yandex_organization_id" id="yandex_organization_id" value="{{ old('yandex_organization_id', $settings['yandex_organization_id'] ?? '') }}" class="block w-full max-w-md mt-1 border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <p class="mt-2 text-xs text-gray-500">Найдите вашу организацию на Яндекс.Картах и скопируйте номер из URL-адреса.</p>
+                </div>
             </div>
 
             <div 

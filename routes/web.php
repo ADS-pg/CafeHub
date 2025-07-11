@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\MenuController as PublicMenuController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PublicReviewController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\MenuController as AdminMenuController;
 use App\Http\Controllers\Admin\MenuItemController as AdminMenuItemController;
@@ -46,6 +47,7 @@ Route::middleware('web')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/menu', [PublicMenuController::class, 'index'])->name('menu');
     Route::get('/about', [PageController::class, 'about'])->name('about');
+    Route::get('/reviews', [PublicReviewController::class, 'index'])->name('reviews.index');
     Route::get('/contact', [PageController::class, 'contact'])->name('contact.form');
     Route::post('/contact', [ContactController::class, 'submitForm'])->name('contact.store');
 
