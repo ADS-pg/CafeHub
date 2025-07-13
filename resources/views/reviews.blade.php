@@ -65,7 +65,7 @@
             </div>
             
             <div class="mt-12">
-                {{ $reviews->links() }}
+                {{ $reviews->links('vendor.pagination.tailwind') }}
             </div>
         </div>
     </div>

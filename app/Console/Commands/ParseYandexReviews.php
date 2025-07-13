@@ -35,23 +35,22 @@ class ParseYandexReviews extends Command
         try {
             $crawler = $client->request('GET', $url);
             
-            // ИЗМЕНЕНИЕ 1: Используем новый, более вероятный селектор для ожидания.
-            // Этот класс обычно есть у основного контейнера отзывов.
-            $client->waitFor('.business-reviews-card-view__list', 30);
+            // ИЗМЕНЕНИЕ 1: Ждем появления первого элемента с атрибутом data-review-id
+            $this->info('Ожидаю загрузки отзывов...');
+            $client->wait(20, 500)->until(
+                fn($client) => $client->findElement(WebDriverBy::cssSelector('[data-review-id]'))
+            );
+            $this->info('Отзывы загружены. Прокручиваю страницу...');
             
-            // ИЗМЕНЕНИЕ 2: Прокручиваем страницу вниз, чтобы загрузить все отзывы
-            $this->info('Прокручиваю страницу для загрузки всех отзывов...');
-            $client->executeScript('window.scrollTo(0, document.body.scrollHeight);');
-            sleep(3); // Даем время на подгрузку
+            // Прокручиваем страницу вниз, чтобы подгрузить все отзывы
             $client->executeScript('window.scrollTo(0, document.body.scrollHeight);');
             sleep(3);
 
-            // ИЗМЕНЕНИЕ 3: Используем селектор, который актуален на данный момент
-            $reviews = $crawler->filter('.business-review-view');
+            // ИЗМЕНЕНИЕ 2: Ищем элементы напрямую по атрибуту, а не по классу.
+            $reviews = $crawler->filter('[data-review-id]');
 
             if ($reviews->count() === 0) {
-                $this->warn('Не найдено ни одного отзыва. Проверьте URL или CSS-селекторы.');
-                // Сохраняем скриншот для отладки
+                $this->warn('Не найдено ни одного отзыва. Проверьте URL или селектор.');
                 $client->takeScreenshot(storage_path('logs/parser_error.png'));
                 $this->info('Скриншот страницы сохранен в storage/logs/parser_error.png');
                 return;
@@ -61,15 +60,16 @@ class ParseYandexReviews extends Command
             $savedCount = 0;
 
             $reviews->each(function ($node) use (&$savedCount) {
-                // ИЗМЕНЕНИЕ 4: ID отзыва теперь часто находится на родительском элементе
-                $sourceIdNode = $node->closest('[data-review-id]');
-                $sourceId = $sourceIdNode->count() > 0 ? $sourceIdNode->attr('data-review-id') : null;
+                
+                // ИЗМЕНЕНИЕ 3: Получаем ID напрямую с найденного элемента.
+                $sourceId = $node->attr('data-review-id');
                 
                 if (!$sourceId) {
-                    $this->warn('Пропущен отзыв без source_id.');
+                    $this->warn('Пропущен блок без source_id.');
                     return;
                 }
                 
+                // Селекторы для поиска внутри каждого блока отзыва
                 $authorName = $node->filter('.business-review-view__author-name')->text('Аноним');
                 $comment = $node->filter('.business-review-view__body-text')->text('');
                 $rating = $node->filter('.business-review-view__star._full')->count();
@@ -93,7 +93,6 @@ class ParseYandexReviews extends Command
 
         } catch (\Exception $e) {
             $this->error("Произошла ошибка: " . $e->getMessage());
-            // Сохраняем скриншот и в случае любой другой ошибки
             $client->takeScreenshot(storage_path('logs/parser_error.png'));
             $this->info('Скриншот страницы с ошибкой сохранен в storage/logs/parser_error.png');
         } finally {
