@@ -5,10 +5,10 @@
 @section('content')
 <div class="p-8 bg-white rounded-lg shadow sm:p-12">
     <div class="max-w-3xl mx-auto">
-        <h1 class="text-4xl font-bold tracking-tight text-center text-gray-900">Отзывы наших гостей</h1>
+        <h1 class="text-3xl font-bold tracking-tight text-center text-gray-900 sm:text-3xl">Отзывы наших гостей</h1>
         
         @if($totalReviews > 0)
-        {{-- БЛОК 1: Общая статистика --}}
+        {{-- Общая статистика --}}
         <div class="flex flex-col items-center mt-8 sm:flex-row sm:justify-center sm:items-center">
             <div class="flex items-center">
                 <span class="text-4xl font-bold text-amber-500">{{ number_format($averageRating, 1) }}</span>
@@ -22,7 +22,7 @@
             <p class="mt-2 text-sm text-gray-500 sm:mt-0 sm:ml-4">На основе {{ $totalReviews }} {{ trans_choice('отзыв|отзыва|отзывов', $totalReviews) }}</p>
         </div>
 
-        {{-- БЛОК 2: Распределение оценок --}}
+        {{-- Распределение оценок --}}
         <div class="mt-8 space-y-2">
             @foreach($ratingDistribution as $rating => $data)
             <div class="flex items-center gap-x-3">
@@ -36,7 +36,7 @@
         </div>
         @endif
 
-        {{-- БЛОК 3: Список отзывов --}}
+        {{-- Список отзывов --}}
         <div class="py-8 mt-12 border-t border-gray-200">
             <div class="space-y-10">
                 @forelse ($reviews as $review)

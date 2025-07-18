@@ -5,7 +5,7 @@
 @section('content')
 <div class="px-6 py-12 bg-white rounded-lg shadow isolate sm:py-16 lg:px-8">
     
-    <div class="mx-auto prose prose-lg text-center max-w-none">
+    <div class="max-w-4xl mx-auto text-center">
         @if(isset($page->content['blocks']) && is_array($page->content['blocks']))
             @foreach ($page->content['blocks'] as $block )
                 @if(isset($block['type']) && view()->exists('blocks.' . $block['type']))

@@ -34,8 +34,8 @@
         </div>
     </div>
 
-    {{-- Виджет отзывов с Яндекс.Карт --}}
-    @if(!empty($siteSettings['yandex_organization_id']))
+    
+    {{-- @if(!empty($siteSettings['yandex_organization_id']))
     <div class="my-12 border-t border-gray-200 sm:my-16">
         <div class="max-w-3xl mx-auto mt-12 text-center sm:mt-16">
             <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Что о нас говорят</h2>
@@ -45,7 +45,7 @@
         </div>
         
         <div class="max-w-xl mx-auto mt-12">
-            {{-- Адаптивная обертка для iframe --}}
+            
             <div class="relative overflow-hidden shadow-xl rounded-xl ring-1 ring-gray-900/5" style="padding-bottom: 142.857%;">
                 <iframe 
                     class="absolute top-0 left-0 w-full h-full border-0"
@@ -66,7 +66,7 @@
             </div>
         </div>
     </div>
-    @endif
+    @endif --}}
 
     {{-- Интерактивная карта --}}
     @if($page->latitude && $page->longitude)

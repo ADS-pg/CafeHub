@@ -27,11 +27,12 @@
                     <input type="email" name="contact_form_email" id="contact_form_email" value="{{ old('contact_form_email', $settings['contact_form_email'] ?? '') }}" class="block w-full max-w-xs mt-1 border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                 </div> 
                 
-                <div class="mt-6">
-                    <label for="yandex_organization_id" class="block text-sm font-medium text-gray-700">ID организации на Яндекс.Картах</label>
+                {{-- <div class="mt-6">
+                    <label for="yandex_organization_id" class="block text-sm font-medium text-gray-700">ID организации на 2 ГИС</label>
                     <input type="text" name="yandex_organization_id" id="yandex_organization_id" value="{{ old('yandex_organization_id', $settings['yandex_organization_id'] ?? '') }}" class="block w-full max-w-md mt-1 border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                    <p class="mt-2 text-xs text-gray-500">Найдите вашу организацию на Яндекс.Картах и скопируйте номер из URL-адреса.</p>
-                </div>
+                    <p class="mt-2 text-xs text-gray-500">Найдите вашу организацию на 2 ГИС и скопируйте ее ID номер.</p>
+                </div> --}}
+                
             </div>
 
             <div 
@@ -47,7 +48,7 @@
                     <p class="mt-1 text-sm text-gray-500">Добавляйте и редактируйте ссылки на социальные сети.</p>
                 </div>
 
-                {{-- Скрытое поле, которое будет отправлять на сервер весь массив ссылок в виде JSON --}}
+                {{-- Скрытое поле для отправки  массива ссылок в JSON формате на сервер --}}
                 <input type="hidden" name="social_links" :value="JSON.stringify(links)">
                 
                 {{-- Цикл для отображения полей ввода --}}

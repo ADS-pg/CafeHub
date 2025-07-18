@@ -36,7 +36,7 @@ class PageController extends Controller
             'longitude' => 'nullable|numeric|between:-180,180',
         ]);
 
-        // Обрабатываем и добавляем данные слайдов
+        // Обработка и добавление данных слайдов
         $validated['meta'] = $this->processSlides($request);
 
         Page::create($validated);
@@ -80,10 +80,10 @@ class PageController extends Controller
             'longitude' => 'nullable|numeric|between:-180,180',
         ]);
         
-        // Получаем текущие слайды для сравнения изображений
+        // Получаем текущих слайдов для сравнения изображений
         $existingSlides = $page->meta['slides'] ?? [];
 
-        // Обрабатываем и добавляем данные слайдов
+        // Обработка и добавление данные слайдов
         $validated['meta'] = $this->processSlides($request, $existingSlides);
 
         $page->update($validated);
@@ -107,14 +107,14 @@ class PageController extends Controller
         ]);
 
         if (!$request->has('meta.slides')) {
-            // Если слайдов нет в запросе, удаляем все старые изображения и возвращаем пустой массив
+            // Если слайдов нет в запросе, удаление старых изображений и возврат пустого массива
             $oldImagePaths = collect($existingSlides)->pluck('image_path')->filter();
             Storage::disk('public')->delete($oldImagePaths->all());
             return ['slides' => []];
         }
 
         $newSlidesData = [];
-        $newImagePaths = []; // Собираем пути к новым и сохраненным изображениям
+        $newImagePaths = []; // Получение путей к новым и сохраненным изображениям
         $submittedSlides = $request->input('meta.slides', []);
 
         foreach ($submittedSlides as $index => $slideData) {
@@ -122,11 +122,11 @@ class PageController extends Controller
 
             // Если загружен новый файл для слайда
             if ($request->hasFile("meta.slides.{$index}.image")) {
-                // Удаляем старый файл, если он был
+                // Удаление старого файла, если он был
                 if ($imagePath) {
                     Storage::disk('public')->delete($imagePath);
                 }
-                // Сохраняем новый и обновляем путь
+                // Сохранение нового файла и обновление пути
                 $imagePath = $request->file("meta.slides.{$index}.image")->store('carousel', 'public');
             }
 
@@ -134,7 +134,7 @@ class PageController extends Controller
                 $newImagePaths[] = $imagePath;
             }
 
-            // Собираем итоговые данные для слайда
+            // Сборка итоговых данных для слайда
             $newSlidesData[] = [
                 'image_path'  => $imagePath,
                 'title'       => $slideData['title'],
@@ -144,7 +144,7 @@ class PageController extends Controller
             ];
         }
 
-        // Определяем и удаляем изображения, которых больше нет в слайдере
+        // Определение изображений которых больше нет в слайдере, их удаление
         $oldImagePaths = collect($existingSlides)->pluck('image_path')->filter();
         $imagesToDelete = $oldImagePaths->diff($newImagePaths);
         Storage::disk('public')->delete($imagesToDelete->all());
@@ -155,7 +155,7 @@ class PageController extends Controller
 
     public function destroy(Page $page): RedirectResponse
     {
-        // Перед удалением страницы, удаляем связанные изображения слайдера
+        // Перед удалением страницы, удаляются связанные изображения слайдера
         if (isset($page->meta['slides'])) {
             $imagePaths = collect($page->meta['slides'])->pluck('image_path')->filter();
             Storage::disk('public')->delete($imagePaths->all());

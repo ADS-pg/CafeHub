@@ -4,6 +4,16 @@
 
 @section('content')
 
+    <div class="mx-auto prose prose-lg text-center max-w-none prose-img:rounded-xl prose-img:shadow-md">
+        @if(isset($page->content['blocks']) && is_array($page->content['blocks']))
+            @foreach($page->content['blocks'] as $block)
+                @if(isset($block['type']) && view()->exists('blocks.' . $block['type']))
+                    @include('blocks.' . $block['type'], ['data' => (object)$block['data']])
+                @endif
+            @endforeach
+        @endif
+    </div>
+
     @if(isset($page->meta['slides']) && count($page->meta['slides']) > 0)
     <div
         x-data='{

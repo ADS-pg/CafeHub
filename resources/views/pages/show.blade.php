@@ -8,7 +8,7 @@
 
     {{-- Заголовок и основной контент --}}
     <div class="max-w-2xl mx-auto text-center">
-        <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+        <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-3xl">
             {{ $page->title }}
         </h1>
     </div>

@@ -16,5 +16,7 @@ class Review extends Model
         'is_published',
         'source',
         'source_id',
+        'created_at',
+        'updated_at',
     ];
 }

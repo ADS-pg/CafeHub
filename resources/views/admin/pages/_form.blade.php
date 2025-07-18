@@ -16,10 +16,12 @@
             <label for="slug" class="block text-sm font-medium leading-6 text-gray-900">Slug (URL)</label>
             <div class="mt-2">
                 <input type="text" name="slug" id="slug" value="{{ old('slug', $page->slug ?? '') }}" required
+                    @if(isset($page) && in_array($page->slug, ['home', 'about', 'contact'])) readonly @endif
                     @class([
                         'block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6',
                         'ring-gray-300' => !$errors->has('slug'),
                         'ring-red-500' => $errors->has('slug'),
+                        'bg-gray-100' => isset($page) && in_array($page->slug, ['home', 'about', 'contact'])
                     ])>
             </div>
             @error('slug')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
@@ -35,6 +37,7 @@
         </div>
     </div>
 
+    @if(isset($page) && $page->slug === 'home')
     <div 
         class="pt-8 mt-8 border-t border-gray-200"
         x-data="slidesManager()"
@@ -89,7 +92,9 @@
             Добавить слайд
         </button>
     </div>
+    @endif
 
+    @if(!isset($page) || (isset($page) && !in_array($page->slug, ['home', 'contact'])))
     <div class="grid grid-cols-1 mt-6 gap-x-6 gap-y-8 sm:grid-cols-6">
         <div class="sm:col-span-3">
             <label for="latitude" class="block text-sm font-medium leading-6 text-gray-900">Широта</label>
@@ -110,6 +115,7 @@
         </div>
     </div>
     <p class="mt-2 text-xs text-gray-500">Координаты можно узнать, найдя место на Яндекс.Картах, кликнув правой кнопкой мыши и выбрав "Что здесь?"</p>
+    @endif
 
     <div class="flex items-center justify-end mt-6 gap-x-6">
         <a href="{{ route('admin.pages.index') }}" class="text-sm font-semibold leading-6 text-gray-900">Отмена</a>
@@ -188,7 +194,7 @@
                             byFile: '{{ route('admin.pages.upload-image') }}', 
                         },
                         additionalRequestHeaders: {
-                            // Добавление CSRF-токен для безопасности Laravel
+  
                             'X-CSRF-TOKEN': '{{ csrf_token() }}'
                         }
                     }
