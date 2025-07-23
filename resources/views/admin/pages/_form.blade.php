@@ -94,7 +94,7 @@
     </div>
     @endif
 
-    @if(!isset($page) || (isset($page) && !in_array($page->slug, ['home', 'contact'])))
+    @if(!isset($page) && $page->slug === 'about')
     <div class="grid grid-cols-1 mt-6 gap-x-6 gap-y-8 sm:grid-cols-6">
         <div class="sm:col-span-3">
             <label for="latitude" class="block text-sm font-medium leading-6 text-gray-900">Широта</label>
